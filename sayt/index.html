@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Tom turlari va hisobi</title>
+<meta name="claude:search" content="Uy tomi bo’yicha sayt: to’rt xil tom, ularning qurilishi videoda, 14 ta aksesuar, 9 xil fortichka va material hisoblagich. Mijoz tom rangini almashtirib ko’radi, uy o’lchamini yozib tunuka va plankalar sonini oladi. 3D rasmli, yashil-kulrang va qizil rangda. Roofing company website, roof types catalogue and roof calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171c1a);--ink:light-dark(#1b2320,#eef1ec);--soft:light-dark(#4d5953,#b3beb6);
+--line:light-dark(#d5dbd4,#39423d);--red:light-dark(#a3302c,#f08a80);--field:light-dark(#e6ebe3,#222a26);--sage:#a0ada3;--brick:#8f2a27}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img,video{display:block;width:100%;height:auto}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,52px)}h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:21px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0;max-width:62ch}ul,ol,dl,dd,figure{margin:0;padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.head{display:grid;gap:14px;margin-bottom:clamp(24px,3vw,40px)}
+.head p,.soft{color:var(--soft)}
+.field{background:var(--field)}
+
+.hero{background:var(--sage);color:#17201c;position:relative;overflow:hidden}
+.hero nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding:10px max(5vw,16px)}
+.hero nav b{font-size:21px;font-stretch:118%;margin-right:auto}
+.hero nav a{text-decoration:none;font-weight:550;font-size:16px;min-height:44px;display:flex;align-items:center}
+.hero nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.pic{position:absolute;inset:0 0 0 auto;width:76%}
+.pic img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:0 50%;opacity:0;transition:opacity .35s;-webkit-mask:linear-gradient(90deg,#0000,#000 14%);mask:linear-gradient(90deg,#0000,#000 14%)}
+.pic img.on{opacity:1}
+.say{position:relative;z-index:1;display:grid;align-content:center;justify-items:start;gap:22px;min-height:min(600px,78vh);padding:20px max(5vw,16px) 56px}
+.say>*{max-width:min(430px,33vw)}
+.say p{font-size:18px}
+.btn{font:inherit;font-weight:650;border:0;border-radius:6px;background:var(--brick);color:#fff;min-height:48px;padding:11px 22px;text-decoration:none;cursor:pointer;display:inline-block}
+.btn:hover{background:#751f1d}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-size:15px;font-weight:600;margin-bottom:6px}
+.sw{display:flex;gap:8px}
+.sw label{position:relative;width:44px;height:44px;cursor:pointer}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sw span{display:block;height:100%;border-radius:6px;background:var(--c);border:3px solid #fff}
+.sw input:checked+span{outline:3px solid #17201c}
+.sw input:focus-visible+span{outline:3px solid #17201c;outline-offset:3px}
+
+.roofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}
+.roofs video{aspect-ratio:16/9;object-fit:cover;background:var(--sage);border-radius:6px}
+.roofs h3{font-size:25px;margin:18px 0 6px}
+.roofs dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+dt{font-size:14px;color:var(--soft)}dd{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding:14px 0 30px}
+.steps h3::before{content:counter(s) ". "}
+.steps p{color:var(--soft);margin-top:4px}
+
+.map{position:relative;background:var(--sage)}
+.map img{max-height:860px;object-fit:cover}
+.map i{position:absolute;translate:-50% -50%;width:clamp(20px,2.4vw,34px);aspect-ratio:1;border-radius:50%;background:#17201c;color:#fff;border:2px solid #fff;display:grid;place-items:center;font:700 clamp(11px,1.15vw,16px)/1 Archivo,Arial,sans-serif}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+.acc h3{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.acc li{display:grid;grid-template-columns:34px 1fr;padding:12px 0;border-bottom:1px solid var(--line)}
+.acc li>b{color:var(--red);font-size:18px}
+.acc strong{display:block}.acc span{color:var(--soft);font-size:16px}
+.near{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+.near img{border-radius:6px;aspect-ratio:3/2;object-fit:cover}figcaption{margin-top:10px;font-size:16px}
+
+.forts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+.forts img{border-radius:6px;margin-bottom:12px;aspect-ratio:5/4;object-fit:cover}
+.forts p{font-size:16px;color:var(--soft)}
+details{margin-top:44px;border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;padding:14px 0;min-height:44px}
+.scroll{overflow-x:auto}.scroll img{width:1500px;max-width:none;margin-bottom:16px}
+
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form label{display:grid;gap:6px;font-weight:600;font-size:16px;align-content:end}
+form .w{grid-column:1/-1}
+form input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:6px;min-height:48px;padding:8px 12px;width:100%}
+form input:disabled{opacity:.5}
+.big{display:flex;flex-wrap:wrap;gap:12px 48px;margin-bottom:18px}
+.big b{display:block;font-size:clamp(38px,5vw,60px);font-stretch:118%;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big div:first-child b{color:var(--red)}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.rows span{color:var(--soft)}.rows b{text-align:right;font-variant-numeric:tabular-nums}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px}
+#xato{color:var(--red);font-weight:600}
+.note{font-size:15px;color:var(--soft);margin-top:18px}
+footer{background:var(--brick);color:#fff}
+footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+footer .head p{color:#fff}
+footer li{padding:9px 0;border-top:1px solid #ffffff55}
+footer .tel{font-size:24px;font-weight:700}
+
+@media(max-width:860px){
+.pic{position:relative;inset:auto;width:100%;aspect-ratio:3/2}.pic img{-webkit-mask:none;mask:none;object-position:22% 50%}
+.hero{display:flex;flex-direction:column}
+.say{min-height:0;padding:14px max(5vw,16px) 26px;gap:16px}.say>*{max-width:560px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.forts{gap:28px 16px}
+.acc{display:block;columns:2;column-gap:32px}.acc>div{break-inside:avoid;margin-bottom:32px}.near{gap:14px}
+.calc,footer .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+.hero nav{gap:0 18px}.hero nav b{width:100%;padding-top:6px}.hero nav a{font-size:15px}
+.roofs,.steps,.near{grid-template-columns:minmax(0,1fr)}.acc{columns:1}.steps li{padding-bottom:18px}
+.forts{gap:26px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}.forts article:last-child{grid-column:1/-1}.forts h3{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Bo’limlar"><b id="nom">Tomlar</b><a href="#turlari">Turlari</a><a href="#aksesuarlar">Aksesuarlar</a><a href="#fortichkalar">Fortichkalar</a><a href="#hisob">Hisoblash</a></nav>
+  <div class="say">
+    <h1>Uyingizga mos tomni tanlang</h1>
+    <p>Tom qanday qurilishini ko’ring, rangini tanlang va qancha tunuka ketishini hisoblang.</p>
+    <a class="btn" href="#hisob">Tomni hisoblash</a>
+    <fieldset><legend>Tom rangi: <span id="rnom">kulrang, qizil planka</span></legend><div class="sw" id="sw"></div></fieldset>
+  </div>
+  <div class="pic" id="pic"></div>
+</header>
+
+<main>
+<section class="band" id="turlari"><div class="in">
+  <div class="head"><h2>To’rt xil tom</h2><p>Har bir videoda tom devordan tunukagacha yig’iladi. Raqamlar bir xil uy uchun: 12 × 8 metr.</p></div>
+  <div class="roofs" id="roofs"></div>
+</div></section>
+
+<section class="band field"><div class="in">
+  <div class="head"><h2>Tom olti bosqichda quriladi</h2></div>
+  <ol class="steps">
+    <li><h3>Devor</h3><p>Devorning usti tekis bo’lishi kerak. Tomning butun og’irligi shu yerga tushadi.</p></li>
+    <li><h3>Mauerlat</h3><p>Devor ustiga mahkamlanadigan to’sin. Stropilalar shunga tayanadi.</p></li>
+    <li><h3>Progon va stoyka</h3><p>Tik ustunlar va ular ustidagi to’sin tomni ichkaridan ko’tarib turadi.</p></li>
+    <li><h3>Stropila</h3><p>Tomning qiya yog’ochlari. Bu uyda har 60 sm da bittadan qo’yilgan.</p></li>
+    <li><h3>Plyonka va obreshyotka</h3><p>Plyonka namdan saqlaydi. Uning ustiga tunuka mahkamlanadigan taxtalar qoqiladi.</p></li>
+    <li><h3>Tunuka</h3><p>Karniz planka tunukadan oldin, torets va konyok plankalar keyin o’rnatiladi.</p></li>
+  </ol>
+</div></section>
+
+<section id="aksesuarlar">
+  <div class="band" style="padding-bottom:32px"><div class="in"><div class="head" style="margin:0"><h2>Tomga o’rnatiladigan 14 ta aksesuar</h2><p>Rasmdagi raqam pastdagi ro’yxatga mos keladi.</p></div></div></div>
+  <div class="map"><div class="in" style="position:relative" id="map"><img src="img/aksesuar.webp" width="1600" height="1000" loading="lazy" alt="Aksesuarlari raqamlangan tom"></div></div>
+  <div class="band"><div class="in">
+    <div class="acc" id="acc"></div>
+    <div class="near">
+      <figure><img src="img/konyok.webp" loading="lazy" alt="Mo’ri, fartuk va konyok planka yaqindan"><figcaption>Mo’ri atrofi fartuk bilan yopiladi</figcaption></figure>
+      <figure><img src="img/karniz.webp" loading="lazy" alt="Jelob, suv trubasi va qor tutgich yaqindan"><figcaption>Qor tutgich karnizdan 0,8–1 m yuqorida turadi</figcaption></figure>
+      <figure><img src="img/endova.webp" loading="lazy" alt="Ikki nishab tutashgan endova yaqindan"><figcaption>Endova ikki nishab tutashgan joydan suvni oqizadi</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="band field" id="fortichkalar"><div class="in">
+  <div class="head"><h2>To’qqiz xil fortichka</h2><p>Fortichka tom ostiga yorug’lik va havo beradi. O’lchamlar namuna uchun: eni × old balandligi.</p></div>
+  <div class="forts" id="forts"></div>
+  <details><summary>Usta uchun: o’lchamli chizmalar va kesish andozalari</summary>
+    <p class="note" style="margin:0 0 16px">Faqat 30° qiyalikdagi tom uchun. Bukish va fals uchun qo’shimcha kiritilmagan. Avval kartonda sinab ko’ring.</p>
+    <div class="scroll" tabindex="0" aria-label="Chizmalar"><img src="img/chizma-1.webp" loading="lazy" alt="Ikki nishabli, to’rt nishabli, bir nishabli va tekis fortichka chizmalari"><img src="img/chizma-2.webp" loading="lazy" alt="Uchburchak, arkali, siniq tomli va ko’zcha fortichka chizmalari"></div>
+  </details>
+</div></section>
+
+<section class="band" id="hisob"><div class="in">
+  <div class="head"><h2>Tomingizga qancha material ketadi</h2><p>Uyning tashqi devor o’lchamini yozing. Hisob darhol yangilanadi.</p></div>
+  <div class="calc">
+    <form id="f">
+      <label class="w">Tom turi<select id="tur"><option value="ikki">Ikki nishabli</option><option value="tort">To’rt nishabli</option><option value="bir">Bir nishabli</option><option value="mansard">Mansard</option></select></label>
+      <label>Uy uzunligi, m<input id="uzun" inputmode="decimal" value="12"></label>
+      <label>Uy eni, m<input id="eni" inputmode="decimal" value="8"></label>
+      <label>Qiyalik, gradus<input id="qiya" inputmode="decimal" value="30"></label>
+      <label>Svess, sm<input id="svess" inputmode="decimal" value="50"></label>
+      <p class="w note" id="izoh" style="margin:0"></p>
+    </form>
+    <div>
+      <p id="xato" role="alert"></p>
+      <div id="natija">
+        <div class="big"><div><b id="tun"></b>tunuka, 10% zaxira bilan</div><div><b id="yuza"></b>tom yuzasi</div></div>
+        <ul class="rows" id="rows"></ul>
+        <div class="act"><button class="btn" type="button" id="nusxa">Hisobni nusxalash</button><span id="holat" role="status"></span></div>
+      </div>
+      <p class="note">Bu taxminiy hisob: mo’ri, fortichka va chiqmalar kirmagan. Plankalar 2 metrlik, 10 sm ustma-ust deb olingan. Aniq son zamerdan keyin chiqadi, yog’och kesimini esa qor va shamol yukiga qarab muhandis tanlaydi.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <div class="head" style="margin:0;align-content:start"><h2>Zamerga tayyorlaning</h2><p id="aloqa">Shu to’rt narsa tayyor bo’lsa, o’lchov tez tugaydi va narx aniq chiqadi.</p></div>
+  <ul><li>Uyning uzunligi va eni</li><li>Tomning hozirgi surati yoki uy loyihasi</li><li>Mo’ri, oyna va fortichkalar joyi</li><li>Yoqqan rang va tom turi</li></ul>
+</div></footer>
+
+<script>
+// ===== FIRMA MA'LUMOTI: shu yerni to'ldiring, saytda o'zi chiqadi =====
+const FIRMA = { nom: "", telefon: "", telegram: "" }; // telegram: @ belgisisiz
+</script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const html = (i, a, f) => $(i).insertAdjacentHTML("beforeend", a.map(f).join(""));
+
+if (FIRMA.nom) $("nom").textContent = FIRMA.nom;
+const link = (href, text) => {
+  const p = document.createElement("p"), a = document.createElement("a");
+  a.href = href; a.textContent = text; p.className = "tel"; p.append(a); $("aloqa").after(p);
+};
+if (FIRMA.telegram) link("https://t.me/" + FIRMA.telegram, "Telegram: @" + FIRMA.telegram);
+if (FIRMA.telefon) link("tel:" + FIRMA.telefon.replace(/[^+\d]/g, ""), FIRMA.telefon);
+
+// Bosh rasm va ranglar
+const RANG = [["kulrang", "kulrang, qizil planka", "#a5b8c9"], ["qizil", "qizil", "#a94743"], ["grafit", "grafit", "#474c55"], ["yashil", "yashil", "#437560"]];
+html("pic", RANG, ([k, n], i) => `<img src="img/uy-${k}.webp" id="uy-${k}" class="${i ? "" : "on"}" alt="${i ? "" : "Tunuka tomli uy"}">`);
+html("sw", RANG, ([k, n, c], i) => `<label><input type="radio" name="rang" id="r-${k}" value="${k}" aria-label="${n}" ${i ? "" : "checked"}><span style="--c:${c}"></span></label>`);
+$("sw").addEventListener("change", e => {
+  for (const [k, n] of RANG) {
+    const on = k === e.target.value;
+    $("uy-" + k).classList.toggle("on", on);
+    $("uy-" + k).alt = on ? "Tunuka tomli uy, rangi " + n : "";
+    if (on) $("rnom").textContent = n;
+  }
+});
+
+// Tom turlari (raqamlar: 3d/tom_turlari.py hisobi, uy 12 x 8 m)
+const TOM = [
+  ["ikki", "Ikki nishabli tom", "Eng ko’p uchraydigan tom. Yasash oson, suv va qor ikki tomonga tushadi.", "30°", "135,1", "5,4"],
+  ["tort", "To’rt nishabli tom", "To’rt tomoni ham qiya, fronton yo’q. Shamolga chidamli, lekin kesish ko’proq.", "30°", "135,1", "5,8"],
+  ["bir", "Bir nishabli tom", "Eng sodda va tejamli tom. Garaj, ayvon va zamonaviy uyga mos.", "12°", "119,6", "4,3"],
+  ["mansard", "Mansard tom", "Tom ostida to’liq yashash xonasi chiqadi. Material eng ko’p ketadi.", "65° va 28°", "187,6", "7,1"]];
+html("roofs", TOM, ([k, n, t, q, y, w]) => `<article><video controls muted playsinline preload="none" poster="img/tom-${k}.webp" aria-label="${n} yig’ilishi"><source src="video/${k}.mp4" type="video/mp4"></video>
+<h3>${n}</h3><p>${t}</p><dl><div><dt>Qiyalik</dt><dd>${q}</dd></div><div><dt>Tom yuzasi</dt><dd>${y} m²</dd></div><div><dt>Yog’och</dt><dd>${w} m³</dd></div></dl></article>`);
+
+// Aksesuarlar
+const NUQTA = [[71.08, 27.75], [66.91, 67.61], [84.1, 53.81], [33.16, 52.36], [50.43, 64.07], [76.36, 82.13], [74.53, 61.81], [48.29, 25.81], [54.58, 33.28], [55.7, 18.34], [48.85, 45.2], [59.1, 38.36], [86.23, 21.23], [71.43, 44.75]];
+html("map", NUQTA, ([x, y], i) => `<i style="left:${x}%;top:${y}%" aria-hidden="true">${i + 1}</i>`);
+const ACC = [
+  ["Tomni yopadi", [[1, "Konyok planka", "Tom cho’qqisini yopadi, tagiga zichlagich qo’yiladi"], [2, "Karniz planka", "Pastki chetni yopib, suvni jelobga tushiradi"], [3, "Torets planka", "Yon chetni shamol va yomg’irdan yopadi"], [4, "Endova", "Ikki nishab tutashgan joydagi ariq"], [9, "Mo’ri fartugi", "Mo’ri atrofidan suv o’tkazmaydi"], [10, "Mo’ri qalpog’i", "Yomg’ir va qushdan saqlaydi"]]],
+  ["Suv va havo", [[5, "Jelob", "Suvni yig’adi, har metrga 3 mm qiya o’rnatiladi"], [6, "Suv trubasi", "Suvni pastga tushiradi, har 10 m jelobga bitta"], [8, "Aerator", "Tom ostini shamollatadi, taxminan 50 m² ga bitta"]]],
+  ["Xavfsizlik va qulaylik", [[7, "Qor tutgich", "Qor birdan ko’chib tushishiga yo’l qo’ymaydi"], [12, "Tom narvoni", "Mo’riga xavfsiz chiqish uchun"], [13, "Yashin qaytargich", "Yerga ulanishi shart"], [11, "Mansard oyna", "Tom ostiga yorug’lik beradi"], [14, "Quyosh paneli", "Janubga qaragan nishabga qo’yiladi"]]]];
+html("acc", ACC, ([t, a]) => `<div><h3>${t}</h3><ul>${a.map(([n, s, d]) => `<li><b>${n}</b><div><strong>${s}</strong><span>${d}</span></div></li>`).join("")}</ul></div>`);
+
+// Fortichkalar
+const FORT = [["ikki", "Ikki nishabli", "Eng ko’p uchraydi", "120 × 122"], ["tort", "To’rt nishabli", "To’rt nishabli tomga mos", "120 × 122"], ["bir", "Bir nishabli", "Keng oynaga qulay", "160 × 90"], ["tekis", "Tekis", "Zamonaviy uyga", "160 × 90"], ["uch", "Uchburchak", "Asosan shamollatish uchun", "190 × 95"], ["arka", "Arkali", "Tepasi yarim doira", "110 × 115"], ["siniq", "Siniq tomli", "Mansard uslubida", "140 × 132"], ["kozcha", "Ko’zcha", "Silliq to’lqin, yasash eng qiyini", "300 × 65"], ["oyna", "Tom oynasi", "Tom tekisligida, tayyor olinadi", "78 × 118"]];
+html("forts", FORT, ([k, n, t, o]) => `<article><img src="img/fort-${k}.webp" width="640" height="500" loading="lazy" alt="${n} fortichka"><h3>${n}</h3><p>${t}</p><p>${o} sm</p></article>`);
+
+// Hisob
+const fmt = (n, d = 1) => n.toFixed(d).replace(".", ",");
+const dona = a => a.reduce((s, x) => s + Math.ceil((x - .1) / 1.9 - 1e-9), 0); // 2 m planka, 10 sm ustma-ust
+const jami = a => a.reduce((s, x) => s + x, 0);
+const CHEK = { ikki: [10, 60], tort: [10, 60], bir: [5, 35] };
+
+function tom(tur, L, W, g, ov) {
+  if (tur === "tort" && W > L) [L, W] = [W, L];
+  const c = Math.cos(g * Math.PI / 180), l = L + 2 * ov, w = W + 2 * ov;
+  if (tur === "bir") return { yuza: l * w / c, konyok: [], karniz: [l], torets: [w / c, w / c, l] };
+  if (tur === "ikki") { const s = w / 2 / c; return { yuza: 2 * l * s, konyok: [l], karniz: [l, l], torets: [s, s, s, s] }; }
+  if (tur === "tort") { const q = w / 2 * Math.sqrt(1 + 1 / c ** 2); return { yuza: l * w / c, konyok: [L - W, q, q, q, q].filter(x => x > .01), karniz: [l, l, w, w], torets: [] }; }
+  // mansard: 65 va 28 gradus, sinish devordan 1,6 m ichkarida, karniz svessi 0,3 m
+  const a = 1.9 / Math.cos(65 * Math.PI / 180), b = (W / 2 - 1.6) / Math.cos(28 * Math.PI / 180);
+  return { yuza: 2 * l * (a + b), konyok: [l], sinish: [l, l], karniz: [l, l], torets: [a, a, a, a, b, b, b, b] };
+}
+
+let matn = "";
+function hisobla() {
+  const son = i => parseFloat($(i).value.replace(",", "."));
+  const tur = $("tur").value, L = son("uzun"), W = son("eni"), ov = son("svess") / 100, man = tur === "mansard", g = man ? 65 : son("qiya");
+  $("qiya").disabled = man;
+  $("izoh").textContent = man ? "Mansard uchun qiyalik 65° va 28°, pastki svess 30 sm qilib olingan." : tur === "bir" ? "Bir nishabli tomda nishab uyning eni bo’ylab tushadi." : "";
+  const [lo, hi] = CHEK[tur] || [0, 90];
+  const xato = !(L >= 2 && L <= 60) ? "Uy uzunligini 2 dan 60 metrgacha yozing." : !(W >= (man ? 5 : 2) && W <= 30) ? `Uy enini ${man ? 5 : 2} dan 30 metrgacha yozing.` : !(g >= lo && g <= hi) ? `Qiyalikni ${lo}° dan ${hi}° gacha yozing.` : !(ov >= 0 && ov <= 1.5) ? "Svessni 0 dan 150 sm gacha yozing." : "";
+  $("xato").textContent = xato; $("natija").hidden = !!xato; $("holat").textContent = "";
+  if (xato) return;
+  const t = tom(tur, L, W, g, ov), m2 = n => Math.ceil(n - 1e-9) + " m²";
+  const pl = (n, a) => a && a.length ? [[n, `${fmt(jami(a))} m, ${dona(a)} dona`]] : [];
+  const R = [
+    ...pl(tur === "tort" ? "Konyok va qirra planka" : "Konyok planka", t.konyok), ...pl("Sinish joyi plankasi", t.sinish), ...pl("Karniz planka", t.karniz),
+    ...pl(tur === "bir" ? "Torets va yuqori chet planka" : "Torets planka", t.torets),
+    ["Jelob", fmt(jami(t.karniz)) + " m"], ["Jelob kronshteyni", t.karniz.reduce((s, x) => s + Math.ceil(x / .5 - 1e-9) + 1, 0) + " dona"],
+    ["Suv trubasi", t.karniz.reduce((s, x) => s + Math.ceil(x / 10 - 1e-9), 0) + " ta"], ["Plyonka, 15% zaxira bilan", m2(t.yuza * 1.15)], ["Aerator", Math.ceil(t.yuza / 50) + " ta"]];
+  $("tun").textContent = m2(t.yuza * 1.1); $("yuza").textContent = fmt(t.yuza) + " m²";
+  $("rows").innerHTML = R.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join("");
+  matn = [`${$("tur").selectedOptions[0].text} tom, uy ${fmt(L)} × ${fmt(W)} m` + (man ? "" : `, qiyalik ${g}°`), `Tom yuzasi: ${fmt(t.yuza)} m²`, `Tunuka (+10%): ${m2(t.yuza * 1.1)}`, ...R.map(r => r.join(": ")), "Taxminiy hisob, zamerdan keyin aniqlanadi."].join("\n");
+}
+$("f").addEventListener("input", hisobla);
+$("f").addEventListener("submit", e => e.preventDefault());
+$("tur").addEventListener("change", () => { if ($("tur").value === "bir" && parseFloat($("qiya").value) > 35) $("qiya").value = 12; hisobla(); });
+$("nusxa").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(matn); $("holat").textContent = "Nusxalandi. Endi xabarga qo’ying."; }
+  catch { $("holat").textContent = "Nusxalab bo’lmadi. Ro’yxatni belgilab nusxalang."; }
+});
+hisobla();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

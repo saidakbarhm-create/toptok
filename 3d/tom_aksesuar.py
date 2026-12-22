@@ -1,7 +1,8 @@
 """Tom aksesuarlari: old chiqmali ikki nishabli tomda hamma elementlar.
 
   blender-python tom_aksesuar.py CHIQISH_PAPKA KORINISH
-KORINISH: umumiy | konyok | karniz | endova. O'lchamlar metrda.
+KORINISH: umumiy | konyok | karniz | endova | sayt. O'lchamlar metrda.
+Rang (ixtiyoriy): --rang NOM (RANG lug'atidan). Endova ham planka rangida chiqadi.
 """
 import math
 import sys
@@ -24,6 +25,11 @@ COL = {"devor": (.80, .74, .64), "tom": (.27, .33, .38), "planka": (.42, .05, .0
        "metall": (.09, .10, .11), "gisht": (.42, .17, .10), "oyna": (.05, .10, .15), "rom": (.9, .9, .9),
        "panel": (.015, .03, .10), "eshik": (.16, .09, .05), "yer": (.30, .33, .24), "mis": (.65, .27, .10),
        "taxta": (.6, .4, .2), "endova": (.85, .42, .05)}
+RANG = {"kulrang": ((.27, .33, .38), (.42, .05, .035)), "qizil": ((.30, .045, .035), (.22, .03, .025)),
+        "grafit": ((.045, .05, .058), (.03, .034, .04)), "yashil": ((.035, .12, .07), (.025, .085, .05))}
+if "--rang" in sys.argv:
+    COL["tom"], COL["planka"] = RANG[sys.argv[sys.argv.index("--rang") + 1]]
+    COL["endova"] = COL["planka"]
 mats = {}
 for n, c in COL.items():
     m = mats[n] = bpy.data.materials.new(n)
@@ -336,6 +342,7 @@ PT = {
 }
 CAM = {
     "umumiy": ((14.5, -19, 11), (6.0, -1.2, 2.7), 40, list(PT)),
+    "sayt": ((14.5, -19, 9.5), (6.0, -1.2, 2.9), 43, []),
     "konyok": ((9.3, -7.5, 8.6), (6.5, -.6, 5.75), 62, [1, 8, 9, 10]),
     "karniz": ((14.3, -8.2, 4.7), (11.5, -4.4, 2.95), 58, [2, 3, 5, 6, 7]),
     "endova": ((8.2, -9.6, 7.6), (3.9, -3.7, 3.6), 56, [4]),
@@ -354,6 +361,8 @@ cd.lens = lens
 cam = bpy.data.objects.new("Kamera", cd)
 cam.location = pos
 sc.collection.objects.link(cam)
+if VIEW == "sayt":                 # chapda matn uchun bo'sh joy
+    cd.shift_x, cd.shift_y = -.17, .035
 cam.constraints.new("TRACK_TO").target = t
 sc.camera = cam
 sd = bpy.data.lights.new("Quyosh", "SUN")
@@ -376,7 +385,7 @@ for o in list(sc.objects):
 sc.render.engine = "CYCLES"
 sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces = 40, True, 4
 sc.view_settings.view_transform = "Standard"
-sc.render.resolution_x, sc.render.resolution_y = (1600, 1000) if VIEW == "umumiy" else (900, 640)
+sc.render.resolution_x, sc.render.resolution_y = {"umumiy": (1600, 1000), "sayt": (1920, 960)}.get(VIEW, (900, 640))
 sc.render.filepath = f"{OUT}/{VIEW}.png"
 bpy.context.view_layer.update()
 for i in show:
