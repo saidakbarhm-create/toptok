@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Rasmga tom qo’yish</title>
+<meta name="claude:search" content="Uy rasmiga tom qo’yib ko’rsatadigan asbob. Sotuvchi uy rasmini tanlaydi, devor burchaklarini belgilaydi, tom turi va rangini tanlaydi, tayyor rasmni saqlaydi. Roof visualizer on a house photo, roofing configurator, 3D overlay, before and after picture.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11191c);--ink:light-dark(#182226,#ecf2f3);--soft:light-dark(#4c5b61,#a9b9be);--line:light-dark(#c6d2d6,#3a4b51);--mist:light-dark(#e6f1f3,#1b2b30);--deep:#0a5163;--lime:#8fd12f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,p,fieldset,legend,dl,dd{margin:0;padding:0;border:0}
+h1{font-size:19px;line-height:1.15;font-weight:800}h2{font-size:21px;line-height:1.2;font-weight:800}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--deep);color:#fff;display:flex;gap:12px;align-items:center;padding:11px max(3vw,16px)}
+header svg{width:34px;height:34px;flex:none}header p{font-size:14px;color:#d3e6ea;line-height:1.3}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:calc(100vh - 60px)}
+#sah{background:#0c1416;display:grid;place-items:center;padding:14px;position:sticky;top:0;height:100vh;max-height:calc(100vh)}
+#ram{position:relative;line-height:0;max-width:100%}
+#ram canvas{display:block;max-width:100%;max-height:calc(100vh - 28px)}
+#ust{position:absolute;inset:0;width:100%;height:100%}
+#ust.ish{touch-action:none;cursor:crosshair}
+#lupa{position:absolute;top:8px;width:128px;height:128px;border-radius:50%;border:3px solid #fff;pointer-events:none}
+#pan{padding:18px 20px 40px;display:flex;flex-direction:column;gap:18px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+nav button{white-space:nowrap;border:0;border-radius:8px;background:var(--mist);min-height:48px;padding:4px;font-weight:700;font-size:13.5px;line-height:1.2}
+nav [aria-current]{background:var(--lime);color:#14210a}
+section{display:flex;flex-direction:column;gap:16px}
+.soft{color:var(--soft);font-size:15px}
+legend{font-weight:700;margin-bottom:8px}
+.q{display:flex;flex-wrap:wrap;gap:7px}
+.q button,.b{border:2px solid var(--line);background:none;border-radius:8px;min-height:44px;padding:7px 13px;font-weight:600;font-size:15px;line-height:1.2}
+.q [aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
+.fayl{display:grid!important;place-items:center}
+.b.k{background:var(--lime);border-color:var(--lime);color:#14210a;font-weight:700;min-height:50px;font-size:16px;text-align:center;display:block;width:100%}
+.b:disabled{opacity:.45;cursor:default}
+#rang button{width:46px;min-height:46px;padding:0;border-radius:50%;border:3px solid var(--line)}
+#rang [aria-pressed=true]{border-color:var(--lime);box-shadow:0 0 0 3px var(--deep)}
+label{display:block;font-weight:600;font-size:15px}label output{float:right;font-weight:700}
+input[type=range]{width:100%;height:36px;accent-color:light-dark(#0a6a80,#8fd12f);margin:0}
+input[type=number],input[type=text]{width:100%;height:46px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px;margin-top:5px}
+.ik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}dd{font-weight:700;white-space:nowrap}
+#nat img{max-width:100%;border-radius:8px;display:block}
+#ay{background:light-dark(#fff2c9,#4a3b0d);border-radius:8px;padding:10px 13px;font-size:15px}
+#ay:empty{display:none}
+.fayl{position:relative}.fayl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.fayl:focus-within{outline:3px solid var(--deep);outline-offset:2px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#sah{height:auto;padding:0;z-index:2}#ram canvas{max-height:52vh}#pan{padding:14px 16px 40px}header p{display:none}}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#18a0b5" d="M0 0h56v41L28 13 0 41z"/><path fill="#8fd12f" d="M28 27 54 56H38L28 45 18 56H2z"/></svg><div><h1>Uy rasmiga tom qo’yish</h1><p>MASTER Tom markazi. Rasm telefoningizdan chiqmaydi, hech qayerga yuborilmaydi.</p></div></header>
+<main>
+<div id="sah"><div id="ram"><canvas id="kan" role="img" aria-label="Uy rasmi va ustidagi tom"></canvas><canvas id="ust"></canvas><canvas id="lupa" width="256" height="256" hidden></canvas></div></div>
+<div id="pan">
+<nav aria-label="Qadamlar"><button type="button" data-q="1">1. Rasm</button><button type="button" data-q="2">2. Tom</button><button type="button" data-q="3">3. Tuzatish</button><button type="button" data-q="4">4. Tayyor</button></nav>
+<p id="ay" role="status"></p>
+
+<section data-s="1"><h2>Rasm va burchaklar</h2>
+  <div class="b k fayl"><span>Uy rasmini tanlash</span><input type="file" id="fayl" accept="image/*" aria-label="Uy rasmini tanlash"></div>
+  <p class="soft" id="nam">Hozir namuna uy turibdi. Uning ustida mashq qilib ko’ring.</p>
+  <fieldset><legend>Rasmda uy qanday ko’rinadi?</legend><div class="q" id="kor"></div></fieldset>
+  <p id="yor"></p>
+  <div class="ik"><label>Devor balandligi, m<input type="number" id="bal" min="1" max="30" step="0.1" inputmode="decimal"></label><label><span id="wl">O’ng devor, m</span><input type="number" id="eni" min="1" max="100" step="0.1" inputmode="decimal"></label></div>
+  <label id="chl">Uyning ichkariga uzunligi <output id="cho"></output><input type="range" id="chu" min="3" max="25" step="0.5"></label>
+  <p class="soft" id="olch"></p>
+  <button type="button" class="b k" data-o="2">Tom tanlashga o’tish</button>
+</section>
+
+<section data-s="2" hidden><h2>Tomni tanlash</h2>
+  <fieldset><legend>Turi</legend><div class="q" id="tur"></div></fieldset>
+  <fieldset><legend>Rangi: <span id="rn"></span></legend><div class="q" id="rang"></div></fieldset>
+  <fieldset><legend>Tunuka</legend><div class="q" id="tun"></div></fieldset>
+  <label id="ql"><span id="qn"></span> <output id="qo"></output><input type="range" id="qiya" min="0" max="100"></label>
+  <label>Svess <output id="so"></output><input type="range" id="sves" min="0.2" max="1.2" step="0.05"></label>
+  <button type="button" class="b" id="yon">Yo’nalishini burish</button>
+  <fieldset><legend>Fortichka</legend><div class="q" id="fsh"></div></fieldset>
+  <div class="ik" id="fso"><label><span id="fol">O’ng tomonda</span> <output id="foo"></output><input type="range" id="fo" min="0" max="5"></label><label id="fcl">Chap tomonda <output id="fco"></output><input type="range" id="fc" min="0" max="5"></label></div>
+  <fieldset><legend>Qo’shimcha</legend><div class="q" id="qosh"></div></fieldset>
+  <label>Quyosh tomoni<input type="range" id="quy" min="-80" max="80"></label>
+  <label>Yorug’lik<input type="range" id="yor2" min="40" max="160"></label>
+  <button type="button" class="b k" data-o="4">Tayyor rasmni ko’rish</button>
+</section>
+
+<section data-s="3" hidden><h2>Eski tom va daraxtni to’g’rilash</h2>
+  <p>Eski tom yangi tomdan chiqib qolsa, uni osmon bilan yopasiz. Tom oldidagi daraxt yoki sim yopilib qolsa, uni qaytarasiz.</p>
+  <button type="button" class="b" id="avto">Eski tomni o’zi topib o’chirsin</button>
+  <fieldset><legend>Barmoq bilan bo’yash</legend><div class="q" id="mo"></div></fieldset>
+  <label>Mo’yqalam kattaligi <input type="range" id="moy" min="6" max="90"></label>
+  <div class="q"><button type="button" class="b" id="ort">Bir qadam ortga</button><button type="button" class="b" id="toz">Hammasini bekor qilish</button></div>
+  <button type="button" class="b k" data-o="4">Tayyor rasmni ko’rish</button>
+</section>
+
+<section data-s="4" hidden><h2>Mijozga yuborish</h2>
+  <label>Mijoz yoki manzil (ixtiyoriy)<input type="text" id="miz" maxlength="50" autocomplete="off"></label>
+  <fieldset><legend>Rasm ko’rinishi</legend><div class="q" id="chiq"></div></fieldset>
+  <button type="button" class="b k" id="saq">Rasmni saqlash</button>
+  <button type="button" class="b" id="yub" hidden>Telegramga yuborish</button>
+  <div id="nat"></div>
+  <div><h2 style="margin-bottom:6px">Taxminiy hisob</h2><dl id="his"></dl><p class="soft" style="margin-top:8px">Rasmdan chamalab olingan. Zakaz faqat zamerdan keyin beriladi.</p></div>
+</section>
+</div>
+</main>
+<script src="three.min.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), T3 = window.THREE, { min, max, abs, sin, cos, tan, hypot, PI, exp, log, round } = Math;
+const RANG = [["RAL 7016 antratsit", "#383e42"], ["RAL 7024 grafit", "#474a50"], ["RAL 9005 qora", "#17181a"], ["RAL 5011 to’q ko’k", "#1f2b3d"], ["RAL 8017 shokolad", "#442f29"], ["RAL 8004 g’isht rang", "#8d4931"], ["RAL 3005 vino", "#5e2028"], ["RAL 3011 qizil", "#7b1f20"], ["RAL 6005 yashil", "#114232"], ["RAL 5005 ko’k", "#11497f"], ["RAL 7004 kulrang", "#9b9b9b"], ["RAL 9003 oq", "#e9ebe6"]];
+const TANLA = { kor: { burchak: "Burchakdan, 2 devor", old: "To’g’ridan, 1 devor" }, tur: { dupi: "Dupi tom", tort: "To’rt nishabli", ikki: "Ikki nishabli", bir: "Bir nishabli", mansard: "Mansard" },
+  tun: { cherepitsa: "Metallocherepitsa", prof: "Profnastil", falts: "Falts" }, fsh: { yoq: "Yo’q", arka: "Arkali", uchburchak: "Uchburchak" },
+  mo: { ochir: "Osmon bilan yopish", qaytar: "Asl rasmni qaytarish" }, chiq: { bir: "Faqat tomli", ikki: "Oldin va keyin" } };
+const QOSH = { karniz: "Oq karniz", suv: "Suv tarnov", front: "Fronton tunuka" };
+const NAM = { A: [.3327, .3989], B: [.1628, .4522], C: [.7516, .4623], A0: [.3301, .6985], B0: [.1595, .6439], C0: [.7539, .6336] };
+let S = { q: 1, namuna: true, kor: "burchak", p: NAM, bal: 3.3, D: 8, tur: "dupi", rang: 0, tun: "cherepitsa", qiya: 50, sves: .5, yon: 0, fsh: "arka", fo: 3, fc: 1, karniz: true, suv: true, front: false, quy: -35, yorug: 100, mo: "ochir", moy: 30, chiq: "bir", miz: "" };
+let img, W = 0, H = 0, L = 1, sol = null, his = {}, devorRang = "#c9b795", glOk = true;
+const yangi = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+const kan = $("kan"), ust = $("ust"), K = kan.getContext("2d");
+let asl, och, qay, tola, tarix = [];             // asl rasm, o'chirish niqobi, qaytarish niqobi, osmon bilan to'ldirilgan rasm
+
+/* ---------- Kamerani topish: belgilangan burchaklardan (Levenberg-Marquardt) ----------
+   Birlik: devor balandligi = 1. Dunyo: A (0,0,0), o'ng devor +x, chap devor -z, tepaga +y. */
+const NOM = () => S.kor === "old" ? ["A", "C", "A0", "C0"] : ["A", "B", "C", "A0", "B0", "C0"];
+function matr([, y, x, z]) {
+  const a = cos(y), b = sin(y), c = cos(x), d = sin(x), e = cos(z), f = sin(z);
+  const m = [[a, 0, b], [d * b, c, -d * a], [-c * b, d, c * a]];
+  return [m[0].map((v, i) => e * v - f * m[1][i]), m[0].map((v, i) => f * v + e * m[1][i]), m[2]];
+}
+const nuqta3 = (n, w, d) => [n[0] === "C" ? w : 0, n[1] ? -1 : 0, n[0] === "B" ? -d : 0];
+function qoldiq(p, uv, Dq) {
+  const M = matr(p), f = exp(p[0]), w = exp(p[7]), d = exp(p[8]), r = [];
+  for (const n in uv) {
+    const X = nuqta3(n, w, d), c = M.map((m, i) => m[0] * X[0] + m[1] * X[1] + m[2] * X[2] + p[4 + i]), z = max(-c[2], .05);
+    r.push(f * c[0] / z - uv[n][0], f * c[1] / z - uv[n][1]);
+  }
+  r.push(.012 * (p[0] - log(.74)), .004 * p[3]);  // telefon obyektivi odatda 26 mm atrofida
+  if (Dq) r.push(.05 * (p[8] - log(Dq)));
+  return r;
+}
+const kv = r => r.reduce((s, x) => s + x * x, 0);
+function chiziqli(A, b) {
+  const n = b.length; A = A.map((r, i) => [...r, b[i]]);
+  for (let i = 0; i < n; i++) {
+    let k = i; for (let j = i; j < n; j++) if (abs(A[j][i]) > abs(A[k][i])) k = j;
+    [A[i], A[k]] = [A[k], A[i]]; if (abs(A[i][i]) < 1e-14) return null;
+    for (let j = 0; j < n; j++) if (j !== i) { const t = A[j][i] / A[i][i]; for (let m = i; m <= n; m++) A[j][m] -= t * A[i][m]; }
+  }
+  return A.map((r, i) => r[n] / r[i]);
+}
+function lm(p, uv, Dq, N) {
+  let r = qoldiq(p, uv, Dq), e = kv(r), la = 1e-3;
+  for (let it = 0; it < N; it++) {
+    const J = p.map((_, k) => { const q = [...p]; q[k] += 1e-5; return qoldiq(q, uv, Dq).map((v, i) => (v - r[i]) / 1e-5); });
+    const A = J.map(a => J.map(b => a.reduce((s, v, i) => s + v * b[i], 0))), g = J.map(a => -a.reduce((s, v, i) => s + v * r[i], 0));
+    let ok = false;
+    for (let t = 0; t < 8; t++) {
+      const d = chiziqli(A.map((a, i) => a.map((v, j) => i === j ? v * (1 + la) + 1e-10 : v)), g);
+      const q = d && p.map((v, i) => v + max(-.6, min(.6, d[i]))), r2 = q && qoldiq(q, uv, Dq), e2 = r2 ? kv(r2) : Infinity;
+      if (e2 < e) { ok = e - e2 > e * 1e-7; p = q; r = r2; e = e2; la = max(la / 5, 1e-9); break; }
+      la *= 6;
+    }
+    if (!ok) break;
+  }
+  return { p, e };
+}
+function yech(P, kor, Dq) {
+  const uv = {}; for (const n of kor === "old" ? ["A", "C", "A0", "C0"] : ["A", "B", "C", "A0", "B0", "C0"]) uv[n] = [(P[n][0] - .5) * W / L, (.5 - P[n][1]) * H / L];
+  const f = .74, h = max(.02, hypot(uv.A[0] - uv.A0[0], uv.A[1] - uv.A0[1])), z = f / h, eng = [];
+  for (const y of kor === "old" ? [-.4, 0, .4] : [.25, .7, 1.15]) for (const x of [0, -.3]) {
+    const s = lm([log(f), y, x, 0, uv.A[0] * z / f, uv.A[1] * z / f, -z, log(3), log(kor === "old" ? Dq : 2.5)], uv, kor === "old" ? Dq : 0, 60); eng.push(s);
+  }
+  eng.sort((a, b) => a.e - b.e);
+  const p = eng[0].p;
+  return { M: matr(p), t: p.slice(4, 7), f: exp(p[0]), W: exp(p[7]), D: exp(p[8]), xato: Math.sqrt(eng[0].e / 8) };
+}
+
+/* ---------- Tunuka teksturasi: balandlikdan normal va rang ---------- */
+const TEK = {};
+function tekstura(nom) {
+  if (TEK[nom]) return TEK[nom];
+  const [mu, mv, h] = { cherepitsa: [.55, .35, (u, v) => { const w = .5 + .5 * cos(2 * PI * u / .1833), q = ((v + .022 * w) / .35 % 1 + 1) % 1; return [.026 * w ** .8 + .016 * (1 - q), q > .93 ? .5 : 1 - .25 * (1 - w) ** 2]; }],
+    prof: [.6, .6, u => { const q = abs((u / .2 % 1) - .5) * 2, w = max(0, min(1, (q - .4) / .2)); return [.021 * w, .82 + .18 * w]; }],
+    falts: [.5, .5, u => { const q = abs((u / .5 % 1) - .5) * .5; return [q < .012 ? .028 : 0, q < .012 ? 1.08 : q < .03 ? .8 : 1]; }] }[nom];
+  const n = 512, a = yangi(n, n), b = yangi(n, n), ca = a.getContext("2d"), cb = b.getContext("2d"), A = ca.createImageData(n, n), B = cb.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const u = x / n * mu, v = (1 - y / n) * mv, d = mu / n, i = (y * n + x) * 4;
+    const nx = -(h(u + d, v)[0] - h(u + mu - d, v)[0]) / (2 * d), ny = -max(-.05, min(.05, h(u, v + d)[0] - h(u, v + mv - d)[0])) / (2 * d), l = hypot(nx, ny, 1);
+    B.data.set([127.5 + 127.5 * nx / l, 127.5 + 127.5 * ny / l, 127.5 + 127.5 / l, 255], i);
+    const c = min(255, 236 * h(u, v)[1]); A.data.set([c, c, c, 255], i);
+  }
+  ca.putImageData(A, 0, 0); cb.putImageData(B, 0, 0);
+  const t = c => { const x = new T3.CanvasTexture(c); x.wrapS = x.wrapT = T3.RepeatWrapping; x.repeat.set(1 / mu, 1 / mv); x.anisotropy = 16; return x; };
+  const m = t(a); m.colorSpace = T3.SRGBColorSpace;
+  return TEK[nom] = { map: m, normalMap: t(b) };
+}
+
+/* ---------- Tom shakli. Hammasi metrda, y = 0 devor tepasi ---------- */
+const ay = (a, b) => a.map((v, i) => v - b[i]), qo = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), sk = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const ve = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], bi = a => { const l = hypot(...a) || 1; return a.map(v => v / l); };
+function quryap(w, d, h) {
+  const G = {}, his = { yuza: 0, konyok: 0, tarnov: 0, ustki: 0 }, o = S.sves, E = .06, X0 = -o, X1 = w + o, Z0 = -d - o, Z1 = o;
+  const kop = (m, P, out, uv) => {                 // tekis ko'pburchak; uv: [boshi, gorizontal, tepaga]
+    let n = [0, 0, 0]; for (let i = 1; i < P.length - 1; i++) n = qo(n, ve(ay(P[i], P[0]), ay(P[i + 1], P[0])));
+    const s = hypot(...n) / 2; if (s < 1e-6) return 0;
+    n = bi(n); if (sk(n, out) < 0) { P = [...P].reverse(); n = n.map(v => -v); }
+    if (!uv) { const u = abs(n[1]) > .999 ? [1, 0, 0] : bi(ve([0, 1, 0], n)); uv = [P[0], u, ve(n, u)]; }
+    const g = G[m] ||= { p: [], n: [], u: [] };
+    for (let i = 1; i < P.length - 1; i++) for (const q of [P[0], P[i], P[i + 1]]) { const r = ay(q, uv[0]); g.p.push(...q); g.n.push(...n); g.u.push(sk(r, uv[1]), sk(r, uv[2])); }
+    return s;
+  };
+  const uz = (a, b) => hypot(...ay(a, b));
+  const nishab = (P, m = "tom") => {               // tunuka nishabi, ostki sirti bilan. P[0], P[1] karniz qirrasi
+    const u = bi(ay(P[1], P[0])); let v = ay(P[2], P[0]); v = bi(qo(v, u, -sk(v, u)));
+    his.yuza += kop(m, P, [0, 1, 0], [P[0], u, v]);
+    kop("sofit", P.map(q => [q[0], q[1] - .1, q[2]]), [0, -1, 0]);
+  };
+  const tasma = (m, pr, P, Q, out) => { for (let i = 0; i < pr.length - 1; i++) { const f = (R, k) => qo([R[0], R[1] + pr[k][1], R[2]], out, pr[k][0]), a = pr[i], b = pr[i + 1]; const n = qo([0, a[0] - b[0], 0], out, b[1] - a[1]); kop(m, [f(P, i), f(Q, i), f(Q, i + 1), f(P, i + 1)], qo(n, out, .02)); } };
+  const halqa = (m, pr, r, y) => {                 // to'rtburchak atrofida profil. pr: [tashqariga, tepaga], pastdan tepaga
+    const c = k => { const e = pr[k][0], q = y + pr[k][1]; return [[r[0] - e, q, r[3] + e], [r[1] + e, q, r[3] + e], [r[1] + e, q, r[2] - e], [r[0] - e, q, r[2] - e]]; };
+    for (let i = 0; i < pr.length - 1; i++) { const a = c(i), b = c(i + 1), s = pr[i + 1][1] - pr[i][1], t = pr[i][0] - pr[i + 1][0]; [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0]].forEach((n, k) => { const j = (k + 1) % 4; kop(m, [a[k], a[j], b[j], b[k]], [n[0] * s, t, n[2] * s]); }); }
+  };
+  const quvur = (m, P, Q, r, k = 10) => { const e = bi(ay(Q, P)), a = bi(ve(e, abs(e[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), b = ve(e, a), f = (R, i) => qo(qo(R, a, r * cos(2 * PI * i / k)), b, r * sin(2 * PI * i / k)); for (let i = 0; i < k; i++) { const n = ay(f([0, 0, 0], i + .5), [0, 0, 0]); kop(m, [f(P, i), f(Q, i), f(Q, i + 1), f(P, i + 1)], n); } };
+  const konyok = (P, Q) => { his.konyok += uz(P, Q); quvur("planka", P, Q, .085); };
+  const LOB = [[0, -.2], [.025, -.2], [.025, .03], [0, .035]], TAR = [[.025, -.02], [.05, -.085], [.1, -.105], [.15, -.085], [.17, -.02], [.17, .0], [.15, .0], [.1, -.05]];
+  const tarnov = (P, Q, n) => { his.tarnov += uz(P, Q); if (S.suv) tasma("tarnov", TAR, P, Q, n); };
+  const rect = (y, e = 0) => [[X0 + e, y, Z1 - e], [X1 - e, y, Z1 - e], [X1 - e, y, Z0 + e], [X0 + e, y, Z0 + e]];
+  const YON = [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0]];
+  const q = S.qiya / 100, bur = S.yon % 2, daraja = { tort: 15 + 30 * q, ikki: 12 + 36 * q, bir: 4 + 18 * q, mansard: 60 + 15 * q }[S.tur];
+  let balF, nishabF, belgi;                         // tom balandligi (x, z) nuqtada; old/chap nishab qiyaligi (fortichka uchun)
+  const past = rect(E);
+  if (S.tur === "dupi") {
+    const R = 1.1 + 1.8 * q, I = R * .5, t = rect(E + R, I); belgi = R.toFixed(1) + " m";
+    past.forEach((a, i) => { const j = (i + 1) % 4; nishab([a, past[j], t[j], t[i]]); konyok(a, t[i]); });
+    his.konyok = 0; const r = [X0 + I, X1 - I, Z0 + I, Z1 - I];
+    his.burchak = 4 * uz(past[0], t[0]); his.karniz = 2 * (r[1] - r[0] + r[3] - r[2]);
+    halqa("planka", [[0, -.12], [.05, -.1], [.05, .05], [.11, .05], [.11, .12], [.13, .19], [.18, .24], [.23, .25], [.23, .34], [.3, .34], [.3, .45], [.05, .47]], r, E + R);
+    his.ustki = kop("planka", rect(E + R + .46, I - .05), [0, 1, 0]);
+    balF = (x, z) => E + min(R, 2 * min(x - X0, X1 - x, z - Z0, Z1 - z)); nishabF = () => 2;
+  } else if (S.tur === "tort") {
+    const k = tan(daraja * PI / 180), ux = X1 - X0 >= Z1 - Z0, a = min(X1 - X0, Z1 - Z0) / 2, y = E + a * k;
+    const r1 = ux ? [X0 + a, y, Z1 - a] : [X0 + a, y, Z1 - a], r2 = ux ? [X1 - a, y, Z1 - a] : [X0 + a, y, Z0 + a], [p0, p1, p2, p3] = past;
+    if (ux) { nishab([p0, p1, r2, r1]); nishab([p1, p2, r2]); nishab([p2, p3, r1, r2]); nishab([p3, p0, r1]); [[p0, r1], [p1, r2], [p2, r2], [p3, r1]].forEach(x => konyok(...x)); }
+    else { nishab([p0, p1, r1]); nishab([p1, p2, r2, r1]); nishab([p2, p3, r2]); nishab([p3, p0, r1, r2]); [[p0, r1], [p1, r1], [p2, r2], [p3, r2]].forEach(x => konyok(...x)); }
+    if (uz(r1, r2) > .05) konyok(r1, r2);
+    balF = (x, z) => E + k * min(x - X0, X1 - x, z - Z0, Z1 - z); nishabF = () => k;
+  } else {                                          // konyok bir yo'nalishda: s = konyok bo'ylab, t = ko'ndalang
+    const M = bur ? (s, y, t) => [t, y, -s] : (s, y, t) => [s, y, -t], s0 = bur ? -o : X0, s1 = bur ? d + o : X1, t0 = bur ? X0 : -o, t1 = bur ? X1 : d + o, B = t1 - t0, k = tan(daraja * PI / 180);
+    const tn = M(0, 0, 1), sn = M(1, 0, 0), teskari = v => v.map(x => -x);
+    let pr;                                         // kesim: [t, y]
+    if (S.tur === "ikki") pr = [[t0, E], [t0 + B / 2, E + B / 2 * k], [t1, E]];
+    else if (S.tur === "bir") pr = S.yon % 4 < 2 ? [[t0, E], [t1, E + B * k]] : [[t0, E + B * k], [t1, E]];
+    else { const m = min(1.15, B * .2), y = E + m * k; pr = [[t0, E], [t0 + m, y], [t0 + B / 2, y + (B / 2 - m) * tan(.42)], [t1 - m, y], [t1, E]]; }
+    for (let i = 0; i < pr.length - 1; i++) {
+      let [a, b] = [pr[i], pr[i + 1]]; if (a[1] > b[1]) [a, b] = [b, a];
+      nishab([M(s0, a[1], a[0]), M(s1, a[1], a[0]), M(s1, b[1], b[0]), M(s0, b[1], b[0])]);
+      for (const [s, n] of [[s0, teskari(sn)], [s1, sn]]) { const f = (c, y) => qo(M(s, c[1] + y, c[0]), n, .02); kop("planka", [f(a, -.2), f(b, -.2), f(b, .05), f(a, .05)], n); kop("planka", [f(a, .05), f(b, .05), qo(f(b, .05), n, -.14), qo(f(a, .05), n, -.14)], [0, 1, 0]); }
+      if (i) konyok(M(s0, pr[i][1], pr[i][0]), M(s1, pr[i][1], pr[i][0]));
+    }
+    for (const [c, n] of [[pr[0], teskari(tn)], [pr[pr.length - 1], tn]]) { const P = M(s0, c[1], c[0]), Q = M(s1, c[1], c[0]); tasma("planka", LOB, P, Q, n); if (c[1] < E + .01) tarnov(P, Q, n); }
+    const yf = t => { for (let i = 0; i < pr.length - 1; i++) if (t <= pr[i + 1][0] + 1e-9) return pr[i][1] + (pr[i + 1][1] - pr[i][1]) * (t - pr[i][0]) / (pr[i + 1][0] - pr[i][0]); return pr[pr.length - 1][1]; };
+    balF = (x, z) => yf(bur ? x : -z);
+    nishabF = tom => (tom === "o") === !bur ? (S.tur === "bir" && S.yon % 4 >= 2 ? 0 : k) : 0;
+  }
+  if (S.tur === "dupi" || S.tur === "tort") { halqa("planka", LOB, [X0, X1, Z0, Z1], E); past.forEach((a, i) => tarnov(a, past[(i + 1) % 4], YON[i])); kop("sofit", rect(E - .19), [0, -1, 0]); }
+  belgi ||= round(daraja) + "°";
+  // Devor tepasidan tomgacha bo'lgan joy (fronton)
+  const dv = S.front ? "front" : "devor";
+  for (const [P, Q, n] of [[[0, 0, 0], [w, 0, 0], [0, 0, 1]], [[w, 0, 0], [w, 0, -d], [1, 0, 0]], [[w, 0, -d], [0, 0, -d], [0, 0, -1]], [[0, 0, -d], [0, 0, 0], [-1, 0, 0]]]) {
+    const N = 48, f = i => { const c = qo(P, ay(Q, P), i / N); return [c, [c[0], max(0, balF(c[0], c[2]) - .1), c[2]]]; };
+    for (let i = 0; i < N; i++) { const [a, a2] = f(i), [b, b2] = f(i + 1); kop(dv, [a, b, b2, a2], n, [P, bi(ay(Q, P)), [0, 1, 0]]); }
+  }
+  if (S.karniz) halqa("karniz", [[0, -.42], [.05, -.42], [.05, -.34], [.1, -.33], [.1, -.27], [.17, -.2], [.24, -.17], [.24, -.1], [0, -.1]], [0, w, -d, 0], S.tur === "dupi" || S.tur === "tort" ? 0 : -.02);
+  // Suv tushish quvurlari
+  if (S.suv) for (const [x, z] of S.tur === "bir" || S.tur === "ikki" || S.tur === "mansard" ? [[w - .15, .1], bur ? [.15, .1] : [.15, .1]] : [[w - .15, .1], [-.1, -d + .15]]) quvur("tarnov", [x, -.12, z], [x, -h + .1, z], .05);
+  // Fortichkalar
+  const fort = (tom, n, uzun) => {
+    const k = nishabF(tom); if (!k || !n || S.fsh === "yoq") return;
+    const arka = S.fsh === "arka", R = min(.75, uzun / n / 2 - .25), sh = .55, chiq = S.tur === "dupi" || S.tur === "mansard" ? .22 : max(.35, .5 / k); if (R < .3) return;
+    const F = tom === "o" ? (u, y, t) => [u, y, o - t] : (u, y, t) => [-o + t, y, -u], old = tom === "o" ? [0, 0, 1] : [-1, 0, 0];
+    const y0 = E + chiq * k - .05, tepa = arka ? R : R * .75, uzl = (sh + tepa + .4) / k + chiq + .5, T = arka ? 14 : 2;
+    const yoy = r => { const a = [[-r, 0]]; for (let i = 0; i <= T; i++) a.push(arka ? [-r * cos(PI * i / T), sh + r * sin(PI * i / T)] : [-r + r * i, sh + (i === 1 ? r * .75 : 0)]); a.push([r, 0]); return a; };
+    for (let j = 0; j < n; j++) {
+      const m = uzun * (j + .5) / n, f = (c, t) => F(m + c[0], y0 + c[1], t), A = yoy(R), B = yoy(R - .1), C = yoy(R - .2), D = yoy(R + .16);
+      const ich = t => max(t, chiq);
+      const orq = min(uzl, (tom === "o" ? d : w) / 2 + o);
+      for (let i = 0; i < A.length - 1; i++) {
+        const mk = [(A[i][0] + A[i + 1][0]) / 2, (A[i][1] + A[i + 1][1]) / 2 - sh * .8], n3 = ay(f(mk, 0), f([0, 0], 0));
+        const tomi = i > 0 && i < A.length - 2, X = tomi ? D : A, t0 = tomi ? chiq - .2 : chiq;
+        kop("planka", [f(X[i], t0), f(X[i + 1], t0), f(X[i + 1], orq), f(X[i], orq)], n3);
+        if (tomi) { kop("planka", [f(D[i], t0), f(D[i + 1], t0), f(A[i + 1], t0), f(A[i], t0)], old); kop("sofit", [f(A[i], t0), f(A[i + 1], t0), f(A[i + 1], chiq), f(A[i], chiq)], n3.map(v => -v)); }
+        kop("rom", [f(A[i], ich(0)), f(A[i + 1], ich(0)), f(C[i + 1], ich(0)), f(C[i], ich(0))], old);
+        kop("rom", [f(C[i], chiq), f(C[i + 1], chiq), f(C[i + 1], chiq + .08), f(C[i], chiq + .08)], n3.map(v => -v));
+      }
+      kop("oyna", C.map(c => f(c, chiq + .08)), old);
+      for (const s of [-.025]) kop("rom", [f([s, 0], chiq + .05), f([-s, 0], chiq + .05), f([-s, C[1 + T / 2][1]], chiq + .05), f([s, C[1 + T / 2][1]], chiq + .05)], old);
+      kop("rom", [f([-R, -.02], chiq - .04), f([R, -.02], chiq - .04), f([R, .08], chiq - .04), f([-R, .08], chiq - .04)], old);
+      if (tom === "o" || S.kor !== "old") his.fort = (his.fort || 0) + 1;
+    }
+  };
+  fort("o", S.fo, w); if (S.kor !== "old") fort("c", S.fc, d);
+  return { G, his, belgi };
+}
+
+/* ---------- Chizish ---------- */
+let R3 = null, sahna, kam, quyosh, osmon, guruh;
+function gl() {
+  if (R3 || !glOk) return;
+  try {
+    R3 = new T3.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+  } catch (e) { glOk = false; return; }
+  R3.shadowMap.enabled = true; R3.shadowMap.type = T3.PCFShadowMap; R3.setClearColor(0, 0);
+  sahna = new T3.Scene(); kam = new T3.Camera(); kam.matrixAutoUpdate = false;
+  quyosh = new T3.DirectionalLight("#fff4e2", 2); quyosh.castShadow = true; quyosh.shadow.mapSize.set(2048, 2048); quyosh.shadow.normalBias = .03; quyosh.shadow.bias = -.0005;
+  osmon = new T3.HemisphereLight("#dcebff", "#8c8375", 1.6); sahna.add(quyosh, quyosh.target, osmon);
+}
+let olchov = null;
+function chiz3() {
+  gl(); if (!R3 || !sol) return null;
+  const k = min(2, 2600 / L); if (R3.domElement.width !== round(W * k) || R3.domElement.height !== round(H * k)) R3.setSize(round(W * k), round(H * k), false);
+  const m = S.bal, w = sol.W * m, d = sol.D * m, h = m; olchov = { w, d, h };
+  const { G, his: hh, belgi } = quryap(w, d, h); his = hh; his.belgi = belgi;
+  if (guruh) { sahna.remove(guruh); guruh.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
+  guruh = new T3.Group(); sahna.add(guruh);
+  const r = RANG[S.rang][1], oq = "#e8e4da", std = (c, x = {}) => new T3.MeshStandardMaterial({ color: c, roughness: .55, metalness: .12, side: T3.DoubleSide, ...x }), tk = tekstura(S.tun);
+  const to = c => "#" + new T3.Color(c).multiplyScalar(.82).getHexString();
+  const MAT = { tom: () => std(r, { ...tk, roughness: .5 }), planka: () => std(to(r)), sofit: () => std(S.karniz ? oq : to(r), { roughness: .8 }), tarnov: () => std(to(r), { roughness: .4 }), devor: () => std(devorRang, { roughness: .95, metalness: 0 }),
+    front: () => std(r, { ...tekstura("prof"), roughness: .6 }), karniz: () => std(oq, { roughness: .8, metalness: 0 }), rom: () => std(S.karniz ? oq : to(r), { roughness: .6 }), oyna: () => std("#1a242c", { roughness: .12, metalness: .5 }) };
+  for (const n in G) {
+    const g = new T3.BufferGeometry(); g.setAttribute("position", new T3.Float32BufferAttribute(G[n].p, 3)); g.setAttribute("normal", new T3.Float32BufferAttribute(G[n].n, 3)); g.setAttribute("uv", new T3.Float32BufferAttribute(G[n].u, 2));
+    const x = new T3.Mesh(g, MAT[n]()); x.castShadow = x.receiveShadow = true; guruh.add(x);
+  }
+  // Uy devori: ko'rinmaydi, lekin orqasini to'sadi va soyani qabul qiladi
+  const dev = (P, soya) => { const g = new T3.BufferGeometry(); g.setAttribute("position", new T3.Float32BufferAttribute([0, 1, 2, 0, 2, 3].flatMap(i => P[i]), 3)); g.computeVertexNormals(); const x = new T3.Mesh(g, soya ? new T3.ShadowMaterial({ opacity: .42 }) : new T3.MeshBasicMaterial({ colorWrite: false, side: T3.DoubleSide })); x.receiveShadow = soya; x.renderOrder = soya ? 2 : -1; guruh.add(x); };
+  const e = .012, p1 = [[0, -h, 0], [w, -h, 0], [w, 0, 0], [0, 0, 0]], p2 = [[0, -h, -d], [0, -h, 0], [0, 0, 0], [0, 0, -d]];
+  dev(p1.map(v => [v[0], v[1], -e])); dev(p2.map(v => [e, v[1], v[2]])); dev(p1, true); if (S.kor !== "old") dev(p2, true);
+  const M = sol.M, t = sol.t.map(v => v * m), V = new T3.Matrix4().set(...M[0], t[0], ...M[1], t[1], ...M[2], t[2], 0, 0, 0, 1);
+  kam.matrix.copy(V).invert(); kam.matrix.decompose(kam.position, kam.quaternion, kam.scale); kam.matrixWorldNeedsUpdate = true;
+  const f = sol.f, n = .2, F = 500; kam.projectionMatrix.set(2 * f * L / W, 0, 0, 0, 0, 2 * f * L / H, 0, 0, 0, 0, -(F + n) / (F - n), -2 * F * n / (F - n), 0, 0, -1, 0); kam.projectionMatrixInverse.copy(kam.projectionMatrix).invert();
+  const old = Math.atan2(M[2][0], M[2][2]) + S.quy * PI / 180, c = [w / 2, 0, -d / 2], q = max(w, d) + 4;      // quyosh kamera orqasidan
+  quyosh.target.position.set(...c); quyosh.position.set(c[0] + sin(old) * 40, 42, c[2] + cos(old) * 40);
+  Object.assign(quyosh.shadow.camera, { left: -q, right: q, top: q, bottom: -q, near: 5, far: 120 }); quyosh.shadow.camera.updateProjectionMatrix();
+  quyosh.intensity = 2.3 * S.yorug / 100; osmon.intensity = 1.9 * S.yorug / 100;
+  R3.render(sahna, kam); return R3.domElement;
+}
+function yigma(c, tomli = true) {                  // c: 2D kontekst, W x H
+  c.clearRect(0, 0, W, H); c.drawImage(asl, 0, 0); if (!tomli) return;
+  if (tola) c.drawImage(tola, 0, 0);
+  const g = chiz3(); if (g) { c.imageSmoothingQuality = "high"; c.drawImage(g, 0, 0, W, H); }
+  const o = yangi(W, H), x = o.getContext("2d"); x.drawImage(qay, 0, 0); x.globalCompositeOperation = "source-in"; x.drawImage(asl, 0, 0); c.drawImage(o, 0, 0);
+}
+let kut = 0;
+const chiz = () => { if (!kut) kut = requestAnimationFrame(() => { kut = 0; if (!img) return; yigma(K); ustki(); hisob(); }); };
+const px = n => [S.p[n][0] * W, S.p[n][1] * H];
+function ustki() {
+  const b = ust.getBoundingClientRect(), k = min(2, devicePixelRatio || 1); ust.width = round(b.width * k); ust.height = round(b.height * k);
+  const c = ust.getContext("2d"); c.scale(ust.width / W, ust.height / H); const s = W / max(1, b.width);
+  if (S.q === 1) {
+    const ch = (...a) => { c.beginPath(); a.forEach((n, i) => c[i ? "lineTo" : "moveTo"](...px(n))); c.stroke(); };
+    const D = S.kor === "old" ? [["A", "C"], ["A0", "C0"], ["A", "A0"], ["C", "C0"]] : [["B", "A", "C"], ["B0", "A0", "C0"], ["A", "A0"], ["B", "B0"], ["C", "C0"]];
+    for (const [r, w] of [["#0009", 5], ["#8fd12f", 2.5]]) { c.strokeStyle = r; c.lineWidth = w * s; D.forEach(d => ch(...d)); }
+    for (const n of NOM()) { const [x, y] = px(n); c.beginPath(); c.arc(x, y, 11 * s, 0, 7); c.fillStyle = tut?.n === n ? "#fff" : n[1] ? "#18a0b5" : "#8fd12f"; c.globalAlpha = .55; c.fill(); c.globalAlpha = 1; c.lineWidth = 2.5 * s; c.strokeStyle = "#fff"; c.stroke(); c.beginPath(); c.arc(x, y, 1.8 * s, 0, 7); c.fillStyle = "#fff"; c.fill(); }
+  }
+  if (S.q === 3 && tut?.o) { c.beginPath(); c.arc(...tut.o, S.moy * s, 0, 7); c.lineWidth = 2 * s; c.strokeStyle = "#fff"; c.stroke(); }
+}
+function lupa(n) {
+  const l = $("lupa"), c = l.getContext("2d"), [x, y] = px(n), z = W / ust.getBoundingClientRect().width * 40; l.hidden = false;
+  l.style.left = S.p[n][0] < .5 ? "auto" : "8px"; l.style.right = S.p[n][0] < .5 ? "8px" : "auto";
+  c.fillStyle = "#000"; c.fillRect(0, 0, 256, 256); c.drawImage(asl, x - z / 2, y - z / 2, z, z, 0, 0, 256, 256);
+  c.lineWidth = 2; c.strokeStyle = "#8fd12f"; c.beginPath(); c.moveTo(128, 60); c.lineTo(128, 118); c.moveTo(128, 138); c.lineTo(128, 196); c.moveTo(60, 128); c.lineTo(118, 128); c.moveTo(138, 128); c.lineTo(196, 128); c.stroke();
+}
+
+/* ---------- Hisob, yechim ---------- */
+const son = x => x.toFixed(1).replace(/\.0$/, "");
+function yechim() {
+  sol = yech(S.p, S.kor, S.D / S.bal);
+  if (S.kor === "burchak") S.D = sol.D * S.bal;
+  const yomon = !isFinite(sol.xato) || sol.xato > .02 || sol.W > 40 || sol.W < .1 || (S.kor === "burchak" && (sol.D > 40 || sol.D < .1));
+  $("ay").textContent = !glOk ? "Bu telefon 3D chizmani ocholmadi. Chrome yoki Safari’da oching." : yomon ? "Burchaklar bir-biriga to’g’ri kelmayapti. Yashil nuqtalar devor tepasida, ko’k nuqtalar devor pastida tursin." : "";
+  if (document.activeElement !== $("eni")) $("eni").value = son(sol.W * S.bal);
+  if (document.activeElement !== $("bal")) $("bal").value = son(S.bal);
+}
+function devorRangi() {                             // o'ng devor tepasidan rang olinadi
+  const c = asl.getContext("2d"), R = [], [a, b, a0] = [px("A"), px("C"), px("A0")];
+  for (let i = 1; i < 24; i++) for (const k of [.12, .2, .28]) { const x = a[0] + (b[0] - a[0]) * i / 24, y = a[1] + (b[1] - a[1]) * i / 24 + (a0[1] - a[1]) * k; if (x >= 0 && y >= 0 && x < W && y < H) R.push([...c.getImageData(x, y, 1, 1).data]); }
+  if (!R.length) return; R.sort((x, y) => x[0] + x[1] + x[2] - y[0] - y[1] - y[2]); const m = R[round(R.length * .62)]; devorRang = `rgb(${m[0]},${m[1]},${m[2]})`;
+}
+function hisob() {
+  if (!olchov) return; const o = olchov, q = [["Uy o’lchami", `${son(o.w)} × ${son(o.d)} m`], ["Tunuka yuzasi", round(his.yuza) + " m²"]];
+  if (his.ustki) q.push(["Tepa tekis qismi", round(his.ustki) + " m²"], ["Tepa karnizi", round(his.karniz) + " m"], ["Burchak planka", round(his.burchak) + " m"]);
+  if (his.konyok) q.push(["Konyok va qirralar", round(his.konyok) + " m"]);
+  if (S.suv) q.push(["Suv tarnov", round(his.tarnov) + " m"]); if (his.fort) q.push(["Ko’rinadigan fortichka", his.fort + " ta"]);
+  $("his").innerHTML = q.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  $("olch").textContent = `Uy taxminan ${son(o.w)} × ${son(o.d)} m chiqdi. Bitta devor uzunligini bilsangiz, yozing, qolgani o’zi to’g’rilanadi.`;
+  $("qo").textContent = his.belgi;
+}
+
+/* ---------- Eski tomni osmon bilan yopish ---------- */
+function toldir() {
+  const k = min(1, 420 / L), w = round(W * k), h = round(H * k), a = yangi(w, h), m = yangi(w, h), ca = a.getContext("2d"), cm = m.getContext("2d");
+  ca.drawImage(asl, 0, 0, w, h); cm.drawImage(och, 0, 0, w, h);
+  const A = ca.getImageData(0, 0, w, h), Mk = cm.getImageData(0, 0, w, h).data, bor = i => Mk[i * 4 + 3] > 8;
+  let lev = { w, h, c: new Float32Array(w * h * 3), a: new Float32Array(w * h) }, n = 0;
+  const olish = (x, y) => { const i = y * w + x; if (lev.a[i]) return; lev.a[i] = 1; n++; for (let j = 0; j < 3; j++) lev.c[i * 3 + j] = A.data[i * 4 + j]; };
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) if (bor(y * w + x)) { for (let j = 2; j < 5; j++) if (y - j >= 0 && !bor((y - j) * w + x)) olish(x, y - j); break; }   // faqat ustidagi osmon
+  if (!n) { let any = false; for (let i = 0; i < w * h; i++) any ||= bor(i); if (!any) { tola = null; return; } for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) if (!bor(y * w + x)) { olish(x, y); break; } }
+  const P = [lev];                                  // pull-push: yirik-maydalab to'ldirish
+  while (lev.w > 1 || lev.h > 1) { const q = { w: (lev.w + 1) >> 1, h: (lev.h + 1) >> 1 }; q.c = new Float32Array(q.w * q.h * 3); q.a = new Float32Array(q.w * q.h); for (let y = 0; y < lev.h; y++) for (let x = 0; x < lev.w; x++) { const i = y * lev.w + x, o = (y >> 1) * q.w + (x >> 1); q.a[o] += lev.a[i]; for (let j = 0; j < 3; j++) q.c[o * 3 + j] += lev.c[i * 3 + j] * lev.a[i]; } for (let i = 0; i < q.a.length; i++) if (q.a[i]) { for (let j = 0; j < 3; j++) q.c[i * 3 + j] /= q.a[i]; q.a[i] = min(1, q.a[i]); } P.push(lev = q); }
+  for (let l = P.length - 2; l >= 0; l--) { const u = P[l + 1], v = P[l]; for (let y = 0; y < v.h; y++) for (let x = 0; x < v.w; x++) { const i = y * v.w + x; if (v.a[i]) continue; const fx = max(0, min(u.w - 1, x / 2 - .25)), fy = max(0, min(u.h - 1, y / 2 - .25)), x0 = fx | 0, y0 = fy | 0, x1 = min(u.w - 1, x0 + 1), y1 = min(u.h - 1, y0 + 1), p = fx - x0, q = fy - y0; for (let j = 0; j < 3; j++) v.c[i * 3 + j] = (u.c[(y0 * u.w + x0) * 3 + j] * (1 - p) + u.c[(y0 * u.w + x1) * 3 + j] * p) * (1 - q) + (u.c[(y1 * u.w + x0) * 3 + j] * (1 - p) + u.c[(y1 * u.w + x1) * 3 + j] * p) * q; } }
+  for (let i = 0; i < w * h; i++) { for (let j = 0; j < 3; j++) A.data[i * 4 + j] = P[0].c[i * 3 + j]; A.data[i * 4 + 3] = 255; }
+  ca.putImageData(A, 0, 0);
+  const t = yangi(W, H), c = t.getContext("2d"); c.filter = `blur(${max(1, round(L / 900))}px)`; c.drawImage(och, 0, 0); c.filter = `blur(${round(L / 160)}px)`; c.globalCompositeOperation = "source-in"; c.drawImage(a, 0, 0, W, H); c.filter = "none";
+  tola = t;
+}
+function avto() {                                   // devor tepasidan yuqorida, osmonga o'xshamagan va devorga tutashgan joy
+  const k = min(1, 700 / L), w = round(W * k), h = round(H * k), a = yangi(w, h), c = a.getContext("2d"); c.drawImage(asl, 0, 0, w, h);
+  const d = c.getImageData(0, 0, w, h).data, q = n => [S.p[n][0] * w, S.p[n][1] * h], [A, C, A0] = [q("A"), q("C"), q("A0")], B = S.kor === "old" ? A : q("B"), bh = abs(A0[1] - A[1]), ch = bh * (max(S.sves, .6) + .3) / S.bal;
+  const chet = x => x < A[0] ? (B[0] < A[0] - 1 ? A[1] + (B[1] - A[1]) * (x - A[0]) / (B[0] - A[0]) : A[1]) : A[1] + (C[1] - A[1]) * (x - A[0]) / max(1, C[0] - A[0]);
+  const x0 = max(0, round(B[0] - ch)), x1 = min(w - 1, round(C[0] + ch)), osm = new Float32Array(w * 3);
+  for (let x = 0; x < w; x++) { let s = [0, 0, 0], n = 0; for (let u = max(0, x - 12); u < min(w, x + 13); u += 3) for (let y = 0; y < max(3, h * .03); y += 2) { const i = (y * w + u) * 4; for (let j = 0; j < 3; j++) s[j] += d[i + j]; n++; } for (let j = 0; j < 3; j++) osm[x * 3 + j] = s[j] / n; }
+  const tom = new Uint8Array(w * h), nav = [];
+  const emas = (x, y) => { const i = (y * w + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2], yo = r + g + b, o = osm[x * 3] + osm[x * 3 + 1] + osm[x * 3 + 2]; return yo < o * .72 || (r > b * 1.12 && yo < o * .97); };
+  for (let x = x0; x <= x1; x++) for (let j = 1; j < 8; j++) { const y = round(chet(x)) - j; if (y > 0 && y < h && !tom[y * w + x] && emas(x, y)) { tom[y * w + x] = 1; nav.push(x, y); } }
+  while (nav.length) { const y = nav.pop(), x = nav.pop(); for (const [u, v] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) if (u >= x0 && u <= x1 && v >= 0 && v < chet(u) + 1 && v > chet(u) - bh * 1.5 && !tom[v * w + u] && emas(u, v)) { tom[v * w + u] = 1; nav.push(u, v); } }
+  const m = c.createImageData(w, h); let n = 0; for (let i = 0; i < w * h; i++) if (tom[i]) { m.data[i * 4 + 3] = 255; n++; }
+  if (n < 40) { $("ay").textContent = "Devor ustida eski tom topilmadi. Qolgan joyi bo’lsa, barmoq bilan bo’yang."; return; }
+  eslab(); c.putImageData(m, 0, 0); const o = och.getContext("2d"), r = max(2, L / 220);
+  for (let i = 0; i < 12; i++) o.drawImage(a, r * cos(i * PI / 6), r * sin(i * PI / 6), W, H); o.drawImage(a, 0, 0, W, H);
+  toldir(); chiz(); $("ay").textContent = "Eski tom osmon bilan yopildi. Chala joyi qolsa, barmoq bilan bo’yang.";
+}
+const nusxa = c => { const n = yangi(W, H); n.getContext("2d").drawImage(c, 0, 0); return n; };
+const eslab = () => { tarix.push([nusxa(och), nusxa(qay)]); if (tarix.length > 8) tarix.shift(); $("ort").disabled = false; };
+const tikla = (a, b) => { for (const [c, m] of [[och, a], [qay, b]]) { const x = c.getContext("2d"); x.clearRect(0, 0, W, H); if (m) x.drawImage(m, 0, 0); } toldir(); chiz(); };
+
+/* ---------- Barmoq va sichqoncha ---------- */
+let tut = null;
+const joy = e => { const b = ust.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b]; };
+ust.addEventListener("pointerdown", e => {
+  if (!img) return; const [x, y, b] = joy(e);
+  if (S.q === 1) {
+    let n = null, m = 46; for (const i of NOM()) { const d = hypot((S.p[i][0] - x) * b.width, (S.p[i][1] - y) * b.height); if (d < m) { m = d; n = i; } }
+    if (!n) return; tut = { n, x, y, p: [...S.p[n]] }; lupa(n);
+  } else if (S.q === 3) { eslab(); tut = { o: [x * W, y * H] }; boya([x * W, y * H]); } else return;
+  ust.setPointerCapture(e.pointerId); e.preventDefault();
+});
+const boya = p => { const c = (S.mo === "ochir" ? och : qay).getContext("2d"), s = W / ust.getBoundingClientRect().width * S.moy, z = (S.mo === "ochir" ? qay : och).getContext("2d"); for (const [q, op] of [[c, "source-over"], [z, "destination-out"]]) { q.save(); q.globalCompositeOperation = op; q.lineWidth = 2 * s; q.lineCap = "round"; q.beginPath(); q.moveTo(...tut.o); q.lineTo(p[0] + .01, p[1]); q.stroke(); q.restore(); } tut.o = p; toldir(); chiz(); };
+ust.addEventListener("pointermove", e => {
+  if (!tut) return; const [x, y] = joy(e);
+  if (tut.n) { S.p = { ...S.p, [tut.n]: [max(0, min(1, tut.p[0] + x - tut.x)), max(0, min(1, tut.p[1] + y - tut.y))] }; lupa(tut.n); yechim(); chiz(); } else boya([x * W, y * H]);
+});
+const qoyib = () => { if (!tut) return; const n = tut.n; tut = null; $("lupa").hidden = true; if (n) devorRangi(); chiz(); };
+ust.addEventListener("pointerup", qoyib); ust.addEventListener("pointercancel", qoyib);
+
+/* ---------- Boshqaruv ---------- */
+const YOR = { burchak: "Yashil nuqtalarni devorning <b>tepa</b> burchaklariga, ko’k nuqtalarni shu burchaklarning <b>pastiga</b> suring. Pasti ko’rinmasa, taxminan qo’ying.", old: "Yashil nuqtalarni devorning ikki <b>tepa</b> burchagiga, ko’klarini <b>pastiga</b> suring. Uyning ichkariga uzunligini pastda o’zingiz tanlang." };
+function panel() {
+  for (const n in TANLA) $(n).innerHTML = Object.entries(TANLA[n]).map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${S[n] === k}">${t}</button>`).join("");
+  $("qosh").innerHTML = Object.entries(QOSH).map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${S[k]}">${t}</button>`).join("");
+  $("rang").innerHTML = RANG.map(([t, c], i) => `<button type="button" data-k="${i}" aria-pressed="${S.rang === i}" aria-label="${t}" title="${t}" style="background:${c}"></button>`).join("");
+  $("rn").textContent = RANG[S.rang][0]; $("yor").innerHTML = YOR[S.kor]; $("nam").hidden = !S.namuna;
+  document.querySelectorAll("[data-s]").forEach(s => s.hidden = +s.dataset.s !== S.q);
+  document.querySelectorAll("nav button").forEach(b => +b.dataset.q === S.q ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+  ust.className = S.q === 1 || S.q === 3 ? "ish" : ""; const old = S.kor === "old";
+  $("chl").hidden = !old; $("fcl").hidden = old; $("wl").textContent = old ? "Devor uzunligi, m" : "O’ng devor, m"; $("fol").textContent = old ? "Soni" : "O’ng tomonda";
+  $("fso").hidden = S.fsh === "yoq"; $("yon").hidden = S.tur === "dupi" || S.tur === "tort"; $("qn").textContent = S.tur === "dupi" ? "Tom balandligi" : "Qiyaligi";
+  for (const [i, k] of [["qiya", "qiya"], ["sves", "sves"], ["fo", "fo"], ["fc", "fc"], ["quy", "quy"], ["yor2", "yorug"], ["moy", "moy"], ["chu", "D"], ["miz", "miz"]]) if (document.activeElement !== $(i) || $(i).type === "range") $(i).value = S[k];
+  $("so").textContent = round(S.sves * 100) + " sm"; $("foo").textContent = S.fo; $("fco").textContent = S.fc; $("cho").textContent = son(S.D) + " m"; $("ort").disabled = !tarix.length;
+}
+const yangila = () => { panel(); chiz(); };
+for (const n of [...Object.keys(TANLA), "qosh", "rang"]) $(n).addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k;
+  if (n === "qosh") S[k] = !S[k]; else if (n === "rang") S.rang = +k; else S[n] = k;
+  if (n === "kor") { if (k === "old") S.D = min(25, max(3, S.D)); yechim(); } if (n === "tur" && S.fsh !== "yoq" && k !== "dupi" && k !== "mansard" && S.fsh === "arka") S.fsh = "uchburchak";
+  yangila(); $(n).querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); if (n === "chiq") $("nat").innerHTML = "";
+});
+for (const [i, k] of [["qiya", "qiya"], ["sves", "sves"], ["fo", "fo"], ["fc", "fc"], ["quy", "quy"], ["yor2", "yorug"], ["moy", "moy"], ["chu", "D"]]) $(i).addEventListener("input", e => { S[k] = +e.target.value; if (k === "D") yechim(); yangila(); });
+$("miz").addEventListener("input", e => { S.miz = e.target.value; $("nat").innerHTML = ""; });
+$("bal").addEventListener("input", e => { const v = +e.target.value; if (v >= 1 && v <= 30) { S.bal = v; yechim(); yangila(); } });
+$("eni").addEventListener("input", e => { const v = +e.target.value; if (v >= 1 && v <= 100 && sol) { S.bal = v / sol.W; yechim(); yangila(); } });
+$("yon").addEventListener("click", () => { S.yon = (S.yon + 1) % 4; yangila(); });
+$("avto").addEventListener("click", avto);
+$("ort").addEventListener("click", () => { const t = tarix.pop(); if (t) tikla(...t); panel(); });
+$("toz").addEventListener("click", () => { eslab(); tikla(); panel(); });
+const qadam = q => { S.q = q; $("nat").innerHTML = ""; if (q !== 1) $("ay").textContent = ""; panel(); if (q === 1) yechim(); chiz(); };
+document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => qadam(+b.dataset.q)));
+document.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => { qadam(+b.dataset.o); scrollTo({ top: 0 }); }));
+
+/* ---------- Rasm ochish ---------- */
+function boshla(im, namuna) {
+  img = im; const k = min(1, 1600 / max(im.naturalWidth, im.naturalHeight)); W = round(im.naturalWidth * k); H = round(im.naturalHeight * k); L = max(W, H);
+  kan.width = W; kan.height = H; asl = yangi(W, H); asl.getContext("2d", { willReadFrequently: true }).drawImage(im, 0, 0, W, H); och = yangi(W, H); qay = yangi(W, H); tola = null; tarix = [];
+  S.namuna = namuna; yechim(); devorRangi(); yangila();
+}
+const ochish = (src, namuna) => new Promise((ok, no) => { const im = new Image(); im.onload = () => { boshla(im, namuna); ok(); }; im.onerror = no; im.src = src; });
+$("fayl").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f), eski = { ...S };
+  Object.assign(S, { p: { A: [.35, .42], B: [.14, .47], C: [.86, .47], A0: [.35, .75], B0: [.14, .69], C0: [.86, .69] }, bal: 3.3, D: 8, q: 1 });
+  try { await ochish(u, false); } catch { Object.assign(S, eski); panel(); $("ay").textContent = "Bu rasm ochilmadi. JPG yoki PNG rasm tanlang."; }
+  URL.revokeObjectURL(u); e.target.value = "";
+});
+
+/* ---------- Tayyor rasm ---------- */
+function tayyor() {
+  const juft = S.chiq === "ikki", yon = juft && H >= W, g = round(L * .008), w = yon ? W * 2 + g : W, h0 = juft && !yon ? H * 2 + g : H, t = round(max(w * .062, 54)), c = yangi(w, h0 + t), x = c.getContext("2d"), a = yangi(W, H), ac = a.getContext("2d");
+  x.fillStyle = "#0a5163"; x.fillRect(0, 0, w, h0 + t);
+  const yoz = (s, X, Y) => { const f = round(L * .024); x.font = `700 ${f}px Montserrat, Arial, sans-serif`; const n = x.measureText(s).width; x.fillStyle = "#0a5163"; x.fillRect(X, Y, n + f * 1.4, f * 1.9); x.fillStyle = "#fff"; x.textBaseline = "middle"; x.fillText(s, X + f * .7, Y + f); };
+  if (juft) { yigma(ac, false); x.drawImage(a, 0, 0); yoz("Oldin", 0, 0); yigma(ac); const X = yon ? W + g : 0, Y = yon ? 0 : H + g; x.drawImage(a, X, Y); yoz("Keyin", X, Y); } else { yigma(ac); x.drawImage(a, 0, 0); }
+  const b = t * .56, u = b / 56, X = t * .3, Y = h0 + t * .22; x.save(); x.translate(X, Y); x.scale(u, u); x.fillStyle = "#18a0b5"; x.fill(new Path2D("M0 0h56v41L28 13 0 41z")); x.fillStyle = "#8fd12f"; x.fill(new Path2D("M28 27 54 56H38L28 45 18 56H2z")); x.restore();
+  x.fillStyle = "#fff"; x.textBaseline = "middle"; x.font = `800 ${round(t * .3)}px Montserrat, Arial, sans-serif`; const nm = "MASTER Tom markazi"; x.fillText(nm, X + b * 1.25, h0 + t / 2); const joyi = X + b * 1.25 + x.measureText(nm).width + t * .4;
+  let s = `${TANLA.tur[S.tur]}, ${TANLA.tun[S.tun].toLowerCase()}, ${RANG[S.rang][0]}`; const miz = S.miz.trim(); if (miz) s = miz + ". " + s; let f = t * .25; x.textAlign = "right"; const jo = w - joyi - t * .3; do { x.font = `600 ${f}px Montserrat, Arial, sans-serif`; f *= .95; } while (x.measureText(s).width > jo && f > t * .13); x.fillText(s, w - t * .3, h0 + t / 2, jo);
+  return new Promise(r => c.toBlob(r, "image/jpeg", .92));
+}
+const fnom = () => "tom-" + S.tur + ".jpg", ramka = self !== top;
+async function korsat(b) { const r = new FileReader(); await new Promise(o => { r.onload = o; r.readAsDataURL(b); }); const i = new Image(); i.src = r.result; i.alt = "Tayyor rasm"; const p = document.createElement("p"); p.className = "soft"; p.style.marginBottom = "8px"; p.textContent = "Saqlanmagan bo’lsa, rasmni bosib turing va «Rasmni saqlash»ni tanlang."; $("nat").replaceChildren(p, i); }
+let yuklash = null; if (window.claude?.use) window.claude.use("downloads").then(d => yuklash = d).catch(() => {});
+$("saq").addEventListener("click", async () => {
+  $("saq").disabled = true;
+  try { const b = await tayyor(); await korsat(b); if (yuklash) await yuklash.save({ filename: fnom(), data: b }).catch(() => {}); else if (!ramka) { const a = document.createElement("a"), u = URL.createObjectURL(b); a.href = u; a.download = fnom(); a.click(); setTimeout(() => URL.revokeObjectURL(u), 9e3); } }
+  finally { $("saq").disabled = false; }
+});
+try { $("yub").hidden = ramka || !navigator.canShare?.({ files: [new File(["x"], "a.jpg", { type: "image/jpeg" })] }); } catch { }
+$("yub").addEventListener("click", async () => { const b = await tayyor(); await korsat(b); try { await navigator.share({ files: [new File([b], fnom(), { type: "image/jpeg" })] }); } catch { } });
+
+addEventListener("resize", () => { if (img) ustki(); });
+const NAMUNA = "namuna.jpg";
+window.claude?.hot?.snapshot?.(() => ({ S: { ...S }, rasm: S.namuna || !asl ? null : asl.toDataURL("image/jpeg", .85) }));
+const start = d => { if (d?.S) Object.assign(S, d.S); panel(); ochish(d?.rasm || NAMUNA, !d?.rasm).catch(() => { $("ay").textContent = "Namuna rasm ochilmadi. O’zingizning rasmingizni tanlang."; }); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+window.__sinov = { S, yech, sol: () => sol, his: () => his, olchov: () => olchov, chiz, yechim, panel };
+}
+</script>
+</body>
+</html>
