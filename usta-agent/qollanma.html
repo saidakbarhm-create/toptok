@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Ustalar boti qo’llanmasi</title>
+<meta name="claude:search" content="MASTER Tom Markazi ustalar boti qanday ishlashini ko’rsatadigan sahifa. Ikkita telefon: ustaniki va sotuvchiniki, tugma bosilsa lid, borish, dagavor, ish va tunuka zakazi qadamma-qadam ko’rinadi. Telegram bot walkthrough, interactive product demo, staff guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11191c);--ink:light-dark(#182226,#ecf2f3);--soft:light-dark(#4c5b61,#a9b9be);--line:light-dark(#cfd9dc,#34444a);--teal:light-dark(#0a6a80,#5cc3d9);--mist:light-dark(#e6f1f3,#18272c);--deep:#0a5163;--lime:#8fd12f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+h1{font-size:clamp(32px,3.7vw,48px);line-height:1.06;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.mist{background:var(--mist)}
+.soft{color:var(--soft)}
+
+.hero{background:var(--deep);color:#fff;padding-top:22px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;line-height:1;margin-bottom:clamp(20px,3vw,40px)}
+.logo svg{width:36px;height:36px}.logo small{display:block;font-size:13px;font-weight:600;margin-top:4px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:28px clamp(28px,4vw,64px);align-items:start}
+.demo .kir{margin:14px 0 22px;max-width:48ch}
+#steps button{display:block;width:100%;text-align:left;border:0;background:none;color:#fff;padding:11px 16px;border-radius:8px;min-height:44px}
+#steps b{display:block;font-weight:700}#steps span{display:block;font-size:15px;line-height:1.45;color:#d3e6ea}
+#steps button:hover{background:#ffffff14}
+#steps [aria-current]{background:var(--lime);color:#14210a}#steps [aria-current] span{color:#24380f}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ph h3{font-size:16px;margin-bottom:10px;text-align:center}
+.tel{background:#0c1416;border-radius:34px;padding:9px;box-shadow:0 18px 40px #00000040}
+.ek{border-radius:26px;overflow:hidden;background:#d5e3dc;color:#111d20;height:560px;display:flex;flex-direction:column}
+.ek>header{background:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.2}
+.ek>header small{display:block;font-weight:500;color:#4c5b61;font-size:13px}
+.ek>header svg{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--deep);flex:none}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.4}
+.m{background:#fff;border-radius:4px 13px 13px 13px;padding:8px 11px;max-width:94%;align-self:flex-start;white-space:pre-line;overflow-wrap:anywhere}
+.m.men{background:#cdeeb0;align-self:flex-end;border-radius:13px 4px 13px 13px}
+.tg{display:grid;gap:5px;max-width:94%;width:100%}
+.tg button,.tg span{display:block;width:100%;border:0;border-radius:8px;background:#5f7f78;color:#fff;font-weight:600;font-size:14px;line-height:1.25;padding:9px 8px;text-align:center}
+.tg button{background:var(--lime);color:#14210a;min-height:44px;animation:p 1.6s infinite}
+@keyframes p{50%{box-shadow:0 0 0 5px #8fd12f66}}
+.kut{margin:auto;color:#3d4f52;text-align:center;padding:0 18px}
+.yur{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.yur button{min-height:46px;padding:8px 22px;border-radius:8px;border:2px solid #fff;background:none;color:#fff;font-weight:700}
+.yur button:disabled{opacity:.4;cursor:default}
+.mis{font-size:14px;color:#d3e6ea;text-align:center;margin-top:10px}
+
+.uch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:34px}
+.uch h3{padding-bottom:12px;border-bottom:3px solid var(--teal)}
+.uch li{padding:11px 0;border-bottom:1px solid var(--line)}
+.vaqt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:34px}
+.vaqt b{display:block;font-size:clamp(34px,4vw,50px);line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--teal);margin-bottom:12px;white-space:nowrap}
+.ikki{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+.hol{margin-top:26px}.hol div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.hol dt{font-weight:700}
+.his{background:#d5e3dc;color:#111d20;border-radius:14px;padding:18px}.his .m{font-size:15px;max-width:100%}
+.his+p{margin-top:12px}
+.bosh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:30px;counter-reset:n}
+.bosh li{counter-increment:n}.bosh li::before{content:counter(n);display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--lime);color:#14210a;font-weight:800;font-size:20px;margin-bottom:12px}
+.end{background:var(--deep);color:#fff}
+@media(max-width:1000px){.demo{grid-template-columns:minmax(0,1fr)}#steps{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}#steps li{flex:none}#steps button{width:auto;white-space:nowrap;background:#ffffff1f}#steps [aria-current]{background:var(--lime)}#steps span{display:none}.demo .kir{margin-bottom:16px}#izoh{display:block!important}}
+@media(max-width:760px){.uch,.ikki{grid-template-columns:minmax(0,1fr)}.vaqt,.bosh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;gap:12px}.ph{flex:0 0 86%;scroll-snap-align:center}.ek{height:500px}.hol div{grid-template-columns:minmax(0,1fr);gap:3px}.bosh{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="in">
+  <div class="logo"><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#18a0b5" d="M0 0h56v41L28 13 0 41z"/><path fill="#8fd12f" d="M28 27 54 56H38L28 45 18 56H2z"/></svg><span>MASTER<small>Tom markazi</small></span></div>
+  <div class="demo">
+    <div><h1>Lid ustaga boradi, zakaz sotuvchiga qaytadi</h1>
+      <p class="kir">Ustalar boti Telegramda ishlaydi. Yashil tugmani bosing va ikkala telefonda nima bo’lishini ko’ring.</p>
+      <ol id="steps"></ol><p id="izoh" style="display:none;margin-top:12px" aria-live="polite"></p></div>
+    <div>
+      <div class="phones" id="phones" tabindex="0" aria-label="Usta va sotuvchi telefonlari">
+        <div class="ph"><h3>Usta telefoni</h3><div class="tel"><div class="ek"><header><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#8fd12f" d="M28 8 54 48H38L28 32 18 48H2z"/></svg><span>MASTER ustalar<small>bot</small></span></header><div class="chat" id="u"></div></div></div></div>
+        <div class="ph"><h3>Sotuvchi telefoni</h3><div class="tel"><div class="ek"><header><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#8fd12f" d="M28 8 54 48H38L28 32 18 48H2z"/></svg><span>MASTER ustalar<small>bot</small></span></header><div class="chat" id="s"></div></div></div></div>
+      </div>
+      <div class="yur"><button type="button" id="orq">Orqaga</button><button type="button" id="old">Keyingi</button></div>
+      <p class="mis">Ism, raqam va summalar misol uchun.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in"><h2>Kim nima qiladi</h2>
+  <div class="uch">
+    <div><h3>Usta</h3><ul><li>Lidni qabul qiladi yoki sababini yozib qaytaradi</li><li>Mijozga qaysi kuni borishini belgilaydi</li><li>Suhbat, dagavor va avansni yozadi</li><li>Tunukaga zakaz beradi</li><li>Faqat o’ziga berilgan lidlarni ko’radi</li></ul></div>
+    <div><h3>Sotuvchi</h3><ul><li>Lid kiritadi va ustani tanlaydi</li><li>Ustaning har qadamidan xabar oladi</li><li>Tunuka zakazini qabul qiladi, savol beradi</li><li>Yetkazilganini belgilaydi</li><li>Usta ololmasa, lidni boshqa ustaga beradi</li></ul></div>
+    <div><h3>Rahbar</h3><ul><li>Yangi usta va sotuvchini tasdiqlaydi</li><li>Hamma lid va zakazni ko’radi</li><li>Har usta bo’yicha hisobot oladi</li><li>Lidlar ro’yxatini Excelga yuklaydi</li><li>Ketgan xodimning ruxsatini oladi</li></ul></div>
+  </div></div></section>
+
+<section class="band mist"><div class="in"><h2>Unutilgan ishni bot o’zi eslatadi</h2>
+  <div class="vaqt">
+    <div><b>2 soat</b><p>Usta lidni qabul qilmasa, unga, sotuvchiga va rahbarga xabar boradi.</p></div>
+    <div><b>09:00</b><p>Ustaga bugungi va kechikkan ishlari keladi: borish, ish boshlash, zakaz, avans.</p></div>
+    <div><b>19:00</b><p>Bugun borishi kerak bo’lgan ustadan “Bordingizmi?” deb so’raydi.</p></div>
+    <div><b>20:00</b><p>Rahbarga har usta bo’yicha kunlik hisobot yuboradi.</p></div>
+  </div></div></section>
+
+<section class="band"><div class="in ikki">
+  <div><h2>Ish boshqacha ketsa-chi?</h2>
+    <dl class="hol">
+      <div><dt>Usta band, lidni ololmaydi</dt><dd>“Ololmayman”ni bosib sababini yozadi. Sotuvchi boshqa ustani tanlaydi.</dd></div>
+      <div><dt>Usta mijozga bormadi</dt><dd>“Bormadim”ni bosadi, sababini va yangi kunni yozadi. Sotuvchi buni darhol ko’radi.</dd></div>
+      <div><dt>Mijoz hali o’ylayapti</dt><dd>Usta qayta gaplashish kunini belgilaydi, bot o’sha kuni eslatadi.</dd></div>
+      <div><dt>Mijoz rad etdi</dt><dd>Usta sababini yozadi va lid yopiladi.</dd></div>
+      <div><dt>Avans olinmadi</dt><dd>Mijoz qachon berishi yoziladi, bot o’sha kuni ustaga eslatadi.</dd></div>
+      <div><dt>Zakazda noaniq joy bor</dt><dd>Sotuvchi “Ustaga savol”ni bosadi, javob o’sha zakaz ostida keladi.</dd></div>
+      <div><dt>Bu raqam avval kiritilgan</dt><dd>Bot sotuvchini ogohlantiradi va eski lidni ko’rsatadi.</dd></div>
+    </dl></div>
+  <div><h2>Rahbar shuni ko’radi</h2>
+    <div class="his" style="margin-top:26px"><div class="m"><b>📊 Ustalar hisoboti</b>, 7 kun
+
+<b>Karim usta</b>
+Lid berildi: 6, qaytardi: 0
+Bordi: 5, bormadi: 1
+Dagavor: 3 (128 000 000 so’m), rad: 1
+Avans: 40 000 000 so’m
+Ish boshladi: 2, zakaz: 2, tugatdi: 1
+Hozir ochiq: 4
+
+<b>Vali usta</b>
+Lid berildi: 5, qaytardi: 1
+Bordi: 2, bormadi: 2
+Dagavor: 1 (35 000 000 so’m), rad: 0
+Ish boshladi: 0, zakaz: 0, tugatdi: 0
+Hozir ochiq: 4, ⚠️ kechikkan: 2</div></div>
+    <p class="soft">Raqamlar misol uchun. Bugun, 7 kun yoki 30 kunlik hisobotni istalgan payt olsa bo’ladi.</p></div>
+</div></section>
+
+<section class="band end"><div class="in"><h2>Usta va sotuvchi qanday boshlaydi</h2>
+  <ol class="bosh"><li>Rahbar yuborgan bot havolasini ochadi va “Start”ni bosadi.</li><li>Ism va familiyasini yozadi.</li><li>Rahbar uni usta yoki sotuvchi deb tasdiqlaydi.</li><li>Pastda menyu chiqadi, lid kelsa bot o’zi xabar beradi.</li></ol>
+</div></section>
+
+<script>
+{
+// Har qadam: t nomi, d izohi, u / s: usta va sotuvchi chati. "> " men yozgan xabar; [..] tugmalar, * bosiladigani
+const Q = [
+  { t: "Sotuvchi lid beradi", d: "Mijoz ismi, telefoni, manzilini yozadi va ustani tanlaydi.",
+    u: null, s: ["Mijozning ismi?", "> Anvar aka", "Telefon raqami?", "> 90 555 01 23", "Manzili? Yozing yoki lokatsiya yuboring.", "> Chilonzor, 9-mavze", "Qaysi ustaga beramiz?", ["*Karim usta", "Vali usta"]] },
+  { t: "Usta qabul qiladi", d: "Lid ustaga darhol boradi. Bir tugma bilan oladi.",
+    u: ["🔔 Sizga yangi lid!\n\n<b>Lid №1: Anvar aka</b>\n🆕 Usta hali qabul qilmadi\n\n📞 +998 90 555 01 23\n📍 Chilonzor, 9-mavze\n\nSotuvchi: Dilshod", ["*✅ Qabul qildim", "❌ Ololmayman"]], s: ["Lid №1 ustaga yuborildi: Karim usta. 2 soatda qabul qilmasa, xabar beraman."] },
+  { t: "Borish kunini belgilaydi", d: "Mijoz bilan kelishib, kunni tanlaydi. O’sha kuni bot eslatadi.",
+    u: ["Mijozga telefon qilib kelishing. Uyiga qaysi kuni borasiz?", ["Bugun", "*Ertaga", "25.12 ju"]], s: ["👍 Usta lidni qabul qildi.\n\n<b>№1 Anvar aka</b>, usta Karim"] },
+  { t: "Boradi va hisobot yozadi", d: "Bordi yoki bormadi, mijoz bilan nima gaplashdi, uy surati.",
+    u: ["Bugun Anvar akaga bordingizmi? (№1)", ["✅ Bordim", "❌ Bormadim"], "> ✅ Bordim", "Mijoz bilan nima gaplashdingiz?", "> Dupi tom, 180 m². Antratsit rang xohlayapti.", "Uy yoki o’lcham suratini yuboring, keyin «Tayyor»ni bosing.", "> 📷 Surat", ["*Tayyor / surat yo’q"]], s: ["📅 Usta mijozga 24.12.2026 kuni boradi.\n\n<b>№1 Anvar aka</b>, usta Karim"] },
+  { t: "Dagavor va avansni kiritadi", d: "Dagavor sanasi, summasi, avans va ish boshlanadigan kun.",
+    u: ["Dagavor qildingizmi?", "> ✅ Ha, qildik", "Dagavor summasi qancha?", "> 45 mln", "Avans oldingizmi?", "> ✅ Oldim", "Qancha avans oldingiz?", "> 15 mln", "Ishni qaysi kuni boshlaysiz?", ["26.12 shan", "*28.12 du"]], s: null },
+  { t: "Ishni boshlaydi", d: "Tunukaga qachon zakaz berishini ham shu yerda belgilaydi.",
+    u: ["📅 Bugungi ishlar\n\n№1 Anvar aka: ishni boshlash", ["🔨 Ishni boshladim"], "> 🔨 Ishni boshladim", "Yaxshi! Tunukaga qaysi kuni zakaz berasiz? Shu kuni eslataman.", ["04.01 du", "*05.01 se"]], s: ["✅ <b>Usta mijozga bordi</b>\nDupi tom, 180 m². Antratsit rang xohlayapti.\n\n📝 <b>Dagavor qilindi!</b>\nSana: 24.12.2026\nSumma: 45 000 000 so’m\nAvans: 15 000 000 so’m\nIsh boshlanadi: 28.12.2026", "📷 Surat"] },
+  { t: "Tunukaga zakaz beradi", d: "Zakaz shu lidni bergan sotuvchining o’ziga boradi.",
+    u: ["Nima kerak? Tunuka turi, rangi va qo’shimchalari.", "> Metallocherepitsa, antratsit, konyok 14 m", "O’lchami?", "> 180 m²", "Obyektga qaysi kunga kerak?", "> 09.01", "Zakaz №1 sotuvchiga ketdi: Dilshod."],
+    s: ["🧾 <b>Zakaz №1</b>, muddati <b>09.01.2027</b>\n\nMetallocherepitsa, antratsit, konyok 14 m\nO’lcham: 180 m²\n\nMijoz: Anvar aka\nManzil: Chilonzor, 9-mavze\nUsta: Karim", ["*✅ Qabul qildim", "❓ Ustaga savol"]] },
+  { t: "Yetkaziladi va ish yopiladi", d: "Usta muddatni biladi, ish tugagach lidni yopadi.",
+    u: ["Zakaz №1 (Anvar aka): sotuvchi qabul qildi, muddati 09.01.2027", "Zakaz №1 (Anvar aka): yetkazildi deb belgilandi.", "> ✅ Ish tugadi", "Barakalla! Ish yopildi."], s: ["👍 Sotuvchi qabul qildi", "> 🚚 Yetkazildi", "✅ Ish tugadi.\n\n<b>№1 Anvar aka</b>, usta Karim", ["*🔄 Boshidan ko’rish"]] }];
+const $ = i => document.getElementById(i);
+let p = 0;
+const chat = (el, a) => {
+  el.innerHTML = a ? a.map(x => Array.isArray(x) ? `<div class="tg">${x.map(b => b[0] === "*" ? `<button type="button" data-n>${b.slice(1)}</button>` : `<span>${b}</span>`).join("")}</div>`
+    : x.startsWith("> ") ? `<div class="m men">${x.slice(2)}</div>` : `<div class="m">${x}</div>`).join("") : `<p class="kut">${el.id === "u" ? "Lid kelishini kutmoqda" : "Usta mijoz bilan gaplashyapti"}</p>`;
+  el.scrollTop = el.scrollHeight;
+};
+function chiz(sur) {
+  const q = Q[p];
+  chat($("u"), q.u); chat($("s"), q.s);
+  $("steps").innerHTML = Q.map((x, i) => `<li><button type="button" data-i="${i}" id="q${i}" ${i === p ? 'aria-current="step"' : ""}><b>${i + 1}. ${x.t}</b><span>${x.d}</span></button></li>`).join("");
+  $("izoh").textContent = q.d; $("orq").disabled = !p; $("old").disabled = p === Q.length - 1;
+  if (sur) {
+    const f = $("phones"), l = $("steps"), b = $("q" + p);
+    if (f.scrollWidth > f.clientWidth + 4) f.scrollTo({ left: document.querySelector("#s [data-n]") ? f.scrollWidth : 0, behavior: "smooth" });
+    if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: b.offsetLeft - l.offsetLeft - 16, behavior: "smooth" });
+  }
+}
+const ot = n => { p = (n + Q.length) % Q.length; chiz(true); };
+$("steps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { ot(+b.dataset.i); $("q" + p).focus({ preventScroll: true }); } });
+$("phones").addEventListener("click", e => { if (e.target.closest("[data-n]")) ot(p + 1); });
+$("orq").addEventListener("click", () => ot(p - 1)); $("old").addEventListener("click", () => ot(p + 1));
+window.claude?.hot?.snapshot?.(() => ({ p }));
+const start = d => { p = Math.min(Math.max(d?.p | 0, 0), Q.length - 1); chiz(true); };
+window.claude?.hot?.ready ? (chiz(true), window.claude.hot.ready(start)) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
