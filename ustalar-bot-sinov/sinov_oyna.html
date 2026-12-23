@@ -57,6 +57,7 @@ const $=q=>document.querySelector(q), STEPS=['choose','offered','talk','address'
 const COLS=[[1],[11,12,13,14],[-100500,-100600]], SHORT={1:'Menejer',11:'Ali',12:'Vali',13:'Soli',14:'Yangi odam','-100500':'Sotuvchilar guruhi','-100600':'Menejerlar guruhi'};
 const MEDIA={photo:'🖼 Rasm',video:'🎬 Video',voice:'🎤 Ovozli xabar',document:'📄 Fayl',location:'📍 Lokatsiya',audio:'🎵 Audio'};
 const ATT=[['🖼 Rasm','photo'],['🖼 3 ta rasm','photo','photo','photo'],['🎬 Video','video'],['🎤 Ovoz','voice'],['📄 Fayl','document'],['📍 Lokatsiya','location']];
+const api=window.sinovApi||(async a=>(await fetch(a?'/act':'/state',a&&{method:'POST',body:JSON.stringify(a)})).json());
 let S, open=[1,11,-100500], col=1, seen={}, busy=false, stop=false;
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 // bot matnidagi <b> va <a> dan boshqa hamma narsa oddiy matn bo'lib chiqadi
@@ -96,8 +97,8 @@ function draw(){
 }
 let hide;function toast(x){$('#toast').textContent=x;$('#toast').hidden=false;clearTimeout(hide);hide=setTimeout(()=>$('#toast').hidden=true,3500)}
 async function act(a){if(busy)return;busy=true;
-  try{S=await(await fetch('/act',{method:'POST',body:JSON.stringify(a)})).json();if(a.do==='reset')seen={};draw();if(S.toast)toast(S.toast)}
-  catch{toast('Sinov dasturi to\'xtagan. sinov_oyna.bat ni qayta oching.')}finally{busy=false}}
+  try{S=await api(a);if(a.do==='reset')seen={};draw();if(S.toast)toast(S.toast)}
+  catch{toast('Sinov dasturi to\'xtagan. Sahifani qayta oching.')}finally{busy=false}}
 // --- To'liq namoyish: lid kelishidan yopilguncha
 const wait=ms=>new Promise(r=>setTimeout(r,ms)), tap=(who,text)=>async()=>{
   for(const m of [...S.chats[who]].reverse())for(const b of m.kb.flat())if(b.text.includes(text)){show(COLS.findIndex(c=>c.includes(who)),who);await act({do:'tap',who,message:m.id,data:b.data});return}
@@ -115,6 +116,6 @@ $('#demo').onclick=async()=>{if($('#demo').dataset.on){stop=true;return}$('#demo
   delete $('#demo').dataset.on;$('#demo').textContent='▶ To\'liq namoyish'};
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>act({do:'time',minutes:+b.dataset.t}));
 $('#jump').onclick=()=>act({do:'next'});$('#reset').onclick=()=>act({do:'reset'});
-fetch('/state').then(r=>r.json()).then(s=>{S=s;draw()});
+api().then(s=>{S=s;draw()});
 }
 </script></body></html>

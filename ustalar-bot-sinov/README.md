@@ -6,3 +6,5 @@
 
 Botning haqiqiy kodi ishlaydi, Telegram esa soxta: token, amoCRM va `bot.db` ishlatilmaydi. Hamma odam va lid o'ylab topilgan.
 Vaqtni tugmalar bilan surish mumkin. "Keyingi voqea" botning navbatdagi eslatmasiga o'tkazadi.
+
+`html_qil.py` shu oynani bot kodi bilan birga bitta HTML faylga joylaydi, uni ochish uchun Python kerak emas. Tayyor HTML ichida bot kodi bor, shuning uchun u bu yerga qo'yilmaydi. Bot kodi o'zgarsa, HTML ni qayta yig'ish kerak.

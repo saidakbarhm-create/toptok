@@ -8,11 +8,8 @@ import itertools
 import logging
 import re
 import sys
-import webbrowser
 from datetime import datetime, timedelta
 from pathlib import Path
-
-from aiohttp import web
 
 sys.path.insert(0, str(Path(__file__).parent))
 import config
@@ -245,11 +242,20 @@ class Sinov:
                         "text": t.STEPS[o["step"]]} for o in await db.orders()]}
 
 
-async def main() -> None:
+async def tayyorla() -> Sinov:
     logging.basicConfig(level=logging.WARNING)
     logging.getLogger().addHandler(Xatolar(logging.ERROR))
-    s, page = Sinov(), Path(__file__).with_name("sinov_oyna.html")
+    s = Sinov()
     await s.reset()
+    return s
+
+
+async def main() -> None:
+    import webbrowser
+
+    from aiohttp import web
+
+    s, page = await tayyorla(), Path(__file__).with_name("sinov_oyna.html")
 
     async def index(_):
         return web.Response(text=page.read_text(encoding="utf-8"), content_type="text/html")
