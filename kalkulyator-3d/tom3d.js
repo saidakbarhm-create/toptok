@@ -194,10 +194,11 @@
       }
     } else {
       const dop = tur === 'doppi', E = a / 2 + o;
-      const ich = dop ? Math.min(QOCH, Math.min(E, S) * .4) : 0, tik = dop ? TIK * ich / QOCH : 0, past = opt.ext ? .04 : 0;
-      if (dop) T.forEach(s => {
-        const R = Math.min(1.3, tik * .68, s.w * .55), n = 2 * s.w >= 9.5 && !opt.ext && (s.nom === 'old' || s.nom === 'orqa') ? 2 : 1;
-        const bor = R > .6 && (opt.ext ? s.nom === 'ong' : true);
+      // nishab: ich - ichkariga qochishi, tik - balandligi (konvertda cho'qqigacha)
+      const ich = dop ? Math.min(QOCH, Math.min(E, S) * .4) : Math.min(E, S), tik = dop ? TIK * ich / QOCH : ich * t, past = opt.ext ? .04 : 0;
+      if (dop || t > .32) T.forEach(s => {                       // arkali oynalar: do'ppi va konvert (18° dan tik bo'lsa)
+        const R = dop ? Math.min(1.3, tik * .68, s.w * .55) : Math.min(1.2, tik * .42, s.w * .4), n = 2 * s.w >= 9.5 && !opt.ext && (s.nom === 'old' || s.nom === 'orqa') ? 2 : 1;
+        const bor = R > .6 && (opt.ext ? s.nom === 'ong' && WZ.shape !== 'O' : true);
         arkalar[s.nom] = !bor ? [] : n === 2 ? [[-s.w * .56, R], [s.w * .56, R]] : [[0, R]];
       });
       T.forEach(s => {
@@ -205,10 +206,10 @@
         G.add(tasma(s, dop ? Y.toqSofit : Y.sofit, [[-.02, h - LOB], [o, h - LOB]], bosh));
         G.add(tasma(s, Y.planka, [[o, h - LOB], [o, h + .01], [o - .04, h + .02]], bosh));
         G.add(tasma(s, M.gutter, jelobProfil(o, h), bosh));
+        G.add(tikNishab(s, h, o, ich, tik, A, M.roof));
+        A.forEach(([u, R]) => arka(G, s, u, R, h, o, y => o - (y - h) * ich / tik, M, Y));
         if (dop) {
-          G.add(tikNishab(s, h, o, ich, tik, A, M.roof));
           G.add(tasma(s, Y.planka, KARNIZ.map(([d, y]) => [o - ich + d, h + tik + y - past])));
-          A.forEach(([u, R]) => arka(G, s, u, R, h, o, y => o - (y - h) * ich / tik, M, Y));
           G.add(tasma(s, M.trim, [[0, h - .85], [.09, h - .82], [.09, h - .7], [.05, h - .66], [0, h - .66]]));                          // devor bezagi
           G.add(tasma(s, M.trim, [[0, h - .5], [.06, h - .48], [.09, h - .36], [.15, h - .3], [.15, h - LOB]]));
         }
@@ -223,15 +224,17 @@
         c.F.forEach(P => G.add(new THREE.Mesh(polyGeo(P, true), Y.ust)));
       } else {
         const c = chordoq(E, S, h, t);
-        c.F.forEach(nish); c.K.filter((_, i) => !qanot || i > 3 || (WZ.shape !== 'O' && (i === 1 || i === 2))).forEach(([A, B, f1, f2]) => G.add(planka(A, B, [f1, f2], Y.planka)));
+        c.K.filter((_, i) => !qanot || i > 3 || (WZ.shape !== 'O' && (i === 1 || i === 2))).forEach(([A, B, f1, f2]) => G.add(planka(A, B, [f1, f2], Y.planka)));
       }
     }
 
     if (WZ.my && WZ.my.qor && tur !== 'doppi' && !opt.ext) {   // qor to'sar: smetada tanlangan bo'lsa ko'rinadi
       (tur === 'bir' ? [1] : [1, -1]).forEach(k => {
         const d = .75, X = (tur === 'tort' ? a / 2 + o - d : a / 2) - .7, y = h + d * t; if (X < .5) return;
-        [.09, .19].forEach(q => { const r = bar([-X, y + q, k * (S - d)], [X, y + q, k * (S - d)], .02, M.gutter, 6); if (r) G.add(r); });
-        for (let x = -X; x <= X + .01; x += Math.max(.6, 2 * X / Math.max(2, Math.round(2 * X / .9)))) G.add(BOX(.04, .24, .05, M.gutter, x, y + .1, k * (S - d)));
+        const B = (arkalar.old || []).map(([u, R]) => [u - R - .3, u + R + .3]).sort((p, q) => p[0] - q[0]), bol = [];      // arkalar orasidagi bo'laklar
+        let bosh = -X; B.forEach(([p, q]) => { bol.push([bosh, p]); bosh = q; }); bol.push([bosh, X]);
+        bol.filter(([p, q]) => q - p > .6).forEach(([p, q]) => [.09, .19].forEach(z => { const r = bar([p, y + z, k * (S - d)], [q, y + z, k * (S - d)], .02, M.gutter, 6); if (r) G.add(r); }));
+        for (const [p, q] of bol) if (q - p > .6) for (let x = p, n = Math.max(1, Math.round((q - p) / .9)), i = 0; i <= n; i++, x += (q - p) / n) G.add(BOX(.04, .24, .05, M.gutter, x, y + .1, k * (S - d)));
       });
     }
     if (!opt.ext) (tur === 'bir' ? [[1, 1], [-1, 1]] : [[1, 1], [-1, 1], [1, -1], [-1, -1]]).forEach(([sx, sz]) => {                       // suv quvuri
