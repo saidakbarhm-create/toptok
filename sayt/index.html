@@ -137,7 +137,7 @@ footer .tel{font-size:24px;font-weight:700}
     <li><h3>Mauerlat</h3><p>Devor ustiga mahkamlanadigan to’sin. Stropilalar shunga tayanadi.</p></li>
     <li><h3>Progon va stoyka</h3><p>Tik ustunlar va ular ustidagi to’sin tomni ichkaridan ko’tarib turadi.</p></li>
     <li><h3>Stropila</h3><p>Tomning qiya yog’ochlari. Bu uyda har 60 sm da bittadan qo’yilgan.</p></li>
-    <li><h3>Plyonka va obreshyotka</h3><p>Plyonka namdan saqlaydi. Uning ustiga tunuka mahkamlanadigan taxtalar qoqiladi.</p></li>
+    <li><h3>Obreshyotka</h3><p>Stropila ustiga ko’ndalang taxtalar qoqiladi. Tunuka shularga mahkamlanadi.</p></li>
     <li><h3>Tunuka</h3><p>Karniz planka tunukadan oldin, torets va konyok plankalar keyin o’rnatiladi.</p></li>
   </ol>
 </div></section>
@@ -278,7 +278,7 @@ function hisobla() {
     ...pl(tur === "tort" ? "Konyok va qirra planka" : "Konyok planka", t.konyok), ...pl("Sinish joyi plankasi", t.sinish), ...pl("Karniz planka", t.karniz),
     ...pl(tur === "bir" ? "Torets va yuqori chet planka" : "Torets planka", t.torets),
     ["Jelob", fmt(jami(t.karniz)) + " m"], ["Jelob kronshteyni", t.karniz.reduce((s, x) => s + Math.ceil(x / .5 - 1e-9) + 1, 0) + " dona"],
-    ["Suv trubasi", t.karniz.reduce((s, x) => s + Math.ceil(x / 10 - 1e-9), 0) + " ta"], ["Plyonka, 15% zaxira bilan", m2(t.yuza * 1.15)], ["Aerator", Math.ceil(t.yuza / 50) + " ta"]];
+    ["Suv trubasi", t.karniz.reduce((s, x) => s + Math.ceil(x / 10 - 1e-9), 0) + " ta"], ["Aerator", Math.ceil(t.yuza / 50) + " ta"]];
   $("tun").textContent = m2(t.yuza * 1.1); $("yuza").textContent = fmt(t.yuza) + " m²";
   $("rows").innerHTML = R.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join("");
   matn = [`${$("tur").selectedOptions[0].text} tom, uy ${fmt(L)} × ${fmt(W)} m` + (man ? "" : `, qiyalik ${g}°`), `Tom yuzasi: ${fmt(t.yuza)} m²`, `Tunuka (+10%): ${m2(t.yuza * 1.1)}`, ...R.map(r => r.join(": ")), "Taxminiy hisob, zamerdan keyin aniqlanadi."].join("\n");

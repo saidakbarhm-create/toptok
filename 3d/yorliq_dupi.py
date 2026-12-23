@@ -44,7 +44,7 @@ labelled("yaqin", "Dupi tom nimalardan iborat", [
 labelled("karkas", "Dupi tomning ichi: karkasdan qoplamagacha", [
     ("Mauerlat", "devor ustidagi to'sin"), ("Balka", "svess bo'lib tashqariga chiqadi"), ("Tik stropila", "62° qiya, 60 sm qadam"),
     ("Ustun", "ustki progonni ko'taradi"), ("Progon", "nishab tepasidagi to'sin"), ("Karniz kronshteyni", "tepa karnizni ushlaydi"),
-    ("Arka qovurg'asi", "ikki qavat egri faner"), ("Plyonka va obreshyotka", "35 sm qadam, to'lqin bo'yicha"),
+    ("Arka qovurg'asi", "ikki qavat egri faner"), ("Obreshyotka", "35 sm qadam, to'lqin bo'yicha"),
     ("Metallocherepitsa", "pastdan tepaga yotqiziladi"), ("Tepa karniz", "alohida bukilgan plankalar"),
     ("Tayyor arka", "eni 2,6 m"), ("Jelob", "arkaning ikki yonida alohida"), ("Sofit", "svess tagi"),
     ("Yassi ust stropilasi", "8° qiya, pastdan ko'rinmaydi")], "dupi_karkas")

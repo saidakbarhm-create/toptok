@@ -26,7 +26,7 @@ rc = PAL["kok" if lyu else "antratsit"]
 COL = {"tom": rc, "planka": tuple(c * .85 for c in rc), "sofit": tuple(c * .7 for c in rc), "devor": (.60, .54, .46),
        "bezak": (.78, .73, .64), "sokol": (.09, .09, .095), "oyna": (.03, .045, .06), "rom": (.03, .03, .035),
        "oltin": (.62, .30, .06), "gisht": (.58, .38, .20), "beton": (.33, .32, .30), "maysa": (.09, .17, .035),
-       "yol": (.36, .36, .36), "yogoch": (.60, .36, .15), "taxta": (.78, .58, .33), "plyonka": (.55, .62, .68),
+       "yol": (.36, .36, .36), "yogoch": (.60, .36, .15), "taxta": (.78, .58, .33),
        "faner": (.72, .50, .26), "yer": (.30, .33, .24)}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -449,8 +449,7 @@ else:
             s.bar("taxta", u - .025, u + .025, [(OV - .02, z - .02), (slope_d(z, zE) - .12, z - .02), (slope_d(z, zE) - .12, z + .02), (OV - .02, z + .02)])
         for k in (-1, 1):
             s.box("yogoch", uc + k * R - .06, uc + k * R + .06, -.14, OV - .03, H + .01, H + .20)
-    v = .0                                                     # obreshyotka va plyonka
-    s.bar("plyonka", X1, X2, [on(-.052, 0, zE), on(-.052, SL, zE), on(-.046, SL, zE), on(-.046, 0, zE)])
+    v = .0                                                     # obreshyotka
     while v < SL - .05:
         z = zE + (v + .05) * RISE / SL
         h = z - zE
