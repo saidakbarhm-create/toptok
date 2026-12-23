@@ -13,3 +13,5 @@ Agentga (Zarina) topshirsangiz bo'ladi: "Kalkulyator sahifasini beradigan HTML f
 Podklyuch narxi ham yangilanadi: 1 m² uchun 220 000 – 320 000 so'm. Boshqa narxlar, koeffitsientlar va smeta o'zgarmaydi. `--olib` faqat 3D ni qaytaradi, podklyuch narxi yangiligicha qoladi.
 
 Admin bo'limida podklyuch narxi yozib saqlangan bo'lsa, o'sha narx ustun turadi: u yerda ham 320 000 ekanini tekshiring.
+
+3D oynadagi "Hovli devori" tugmasi uy atrofiga devor va darvoza qo'yadi. Bu faqat ko'rinish uchun, narxga qo'shilmaydi.

@@ -288,8 +288,55 @@
     O.cv.getContext('2d').drawImage(R.domElement, 0, 0, w, h);
   }
   const sorov = () => { if (!O.kut) O.kut = requestAnimationFrame(chiz); };
+
+  // ---------- hovli devori va darvoza (tugma bilan yoqiladi, WZ.devor)
+  function hovliDevori() {
+    const uy = new THREE.Box3(); T3.group.children.forEach(c => { if (c.type === 'Group' && c.children.length > 12) uy.expandByObject(c); });
+    if (uy.isEmpty()) return;
+    const rang = new THREE.Color(COL[WZ.color][0]).convertSRGBToLinear(), m = o => new THREE.MeshStandardMaterial(o);
+    const suvoq = m({ color: 0xcfc2a8, roughness: .9 }), sokol = m({ color: 0x1f2124, roughness: .85 }), ust = m({ color: rang, metalness: .25, roughness: .45 }),
+      qora = m({ color: 0x08090a, roughness: .5, metalness: .4 }), chiroq = m({ color: 0xfff1d0, emissive: 0xffc777, emissiveIntensity: T3.night ? 2.2 : .15 });
+    const G = new THREE.Group(), H = 2.0, x0 = uy.min.x - 3.6, x1 = uy.max.x + 3.6, z0 = uy.min.z - 3.4, z1 = uy.max.z + 7.4, q = (...a) => G.add(BOX(...a));
+    const ustun = (x, z, h) => { q(.42, h, .42, suvoq, x, h / 2, z); q(.48, .4, .48, sokol, x, .2, z); q(.58, .08, .58, ust, x, h + .04, z); q(.36, .07, .36, ust, x, h + .115, z); };
+    const devor = (xa, za, xb, zb) => {                        // ustunlar orasi 3 m atrofida
+      const L = Math.hypot(xb - xa, zb - za), n = Math.max(1, Math.round(L / 3)), yon = xa === xb;
+      const p = (w, h, d, mat, y) => q(yon ? d : w, h, yon ? w : d, mat, (xa + xb) / 2, y, (za + zb) / 2);
+      p(L, H, .2, suvoq, H / 2); p(L, .4, .28, sokol, .2); p(L, .07, .36, ust, H + .035);
+      for (let i = 0; i <= n; i++) ustun(xa + (xb - xa) * i / n, za + (zb - za) * i / n, H + .2);
+    };
+    const D = 1.9, E1 = D + 1.3, tor = x1 - x0 < 9;            // darvoza 3,8 m, yonida eshikcha
+    devor(x0, z0, x1, z0); devor(x0, z0, x0, z1); devor(x1, z0, x1, z1);
+    devor(x0, z1, -D - .2, z1); devor(tor ? D + .2 : E1 + .35, z1, x1, z1);
+    const panel = (xa, xb, h) => {                             // tunuka darvoza tabaqasi
+      const w = xb - xa, c = (xa + xb) / 2; q(w, h, .06, ust, c, h / 2 + .08, z1); q(w, .08, .1, qora, c, h + .08, z1); q(w, .08, .1, qora, c, .12, z1); q(w, .06, .1, qora, c, h * .62, z1);
+      [xa + .04, xb - .04].forEach(x => q(.08, h, .1, qora, x, h / 2 + .08, z1));
+      for (let x = xa + .2; x < xb - .1; x += .2) q(.03, h - .1, .09, ust, x, h / 2 + .08, z1);
+    };
+    panel(-D, -.02, 2.2); panel(.02, D, 2.2); q(.05, .3, .14, qora, -.12, 1.15, z1); q(.05, .3, .14, qora, .12, 1.15, z1);
+    const T = tor ? [-D - .2, D + .2] : [-D - .2, D + .2, E1 + .35];
+    if (!tor) { panel(D + .42, E1 + .13, 2.05); q(.05, .2, .14, qora, D + .6, 1.1, z1); }
+    T.forEach(x => { ustun(x, z1, 2.6); q(.14, .24, .14, chiroq, x, 2.86, z1); });
+    shadowAll(G); T3.group.add(G);
+  }
   const eskiBuild = build3D;
-  build3D = function () { const f = T3.fitted; T3.fitted = false; const d = T3.dist; eskiBuild(); if (!T3.night) T3.sc.fog.color.convertSRGBToLinear(); T3.dist0 = T3.dist; if (f && T3.oxirgi === T3.lastSize) T3.dist = d; T3.oxirgi = T3.lastSize; };
+  build3D = function () {
+    const f = T3.fitted, d = T3.dist; T3.fitted = false; eskiBuild();
+    if (!T3.night) T3.sc.fog.color.convertSRGBToLinear();
+    if (WZ.devor) { hovliDevori(); T3.dist = T3.dist * 1.2 + 9; T3.target.z += 3; T3.target.y *= .8; }
+    T3.dist0 = T3.dist;
+    const olcham = T3.lastSize + (WZ.devor ? 'd' : '');        // uy o'zgarmasa, foydalanuvchi yaqinlashtirgani saqlanadi
+    if (f && T3.oxirgi === olcham) T3.dist = d; T3.oxirgi = olcham;
+  };
+  const tugmalar = [];
+  const yangila = () => tugmalar.forEach(b => { b.textContent = WZ.devor ? '🧱 Devorsiz' : '🧱 Hovli devori'; b.setAttribute('aria-pressed', !!WZ.devor); });
+  function tugma() {
+    const b = document.createElement('button'); b.type = 'button'; tugmalar.push(b);
+    b.onclick = () => { WZ.devor = !WZ.devor; saveW(); T3.dirty = true; yangila(); updResPic(); };
+    yangila(); return b;
+  }
+  const kech = document.querySelector('#nightBtn'); if (kech) kech.after(tugma());
+  const oynaTugma = tugma();
+  oynaTugma.style.cssText = 'position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.94);color:#132a30;border:0;font-weight:700;font-size:13px;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer';
   updResPic = function () {
     clearTimeout(O.t);
     O.t = setTimeout(() => {
@@ -301,9 +348,9 @@
         c.addEventListener('pointerdown', e => { s = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); c.style.cursor = 'grabbing'; });
         c.addEventListener('pointermove', e => { if (!s) return; O.az -= (e.clientX - s[0]) * .01; O.el = Math.max(.06, Math.min(1.45, O.el + (e.clientY - s[1]) * .007)); s = [e.clientX, e.clientY]; sorov(); });
         ['pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, () => { s = null; c.style.cursor = 'grab'; }));
-        quti.innerHTML = ''; quti.style.cssText += ';padding:0;overflow:hidden'; quti.appendChild(c);
+        quti.innerHTML = ''; quti.style.cssText += ';padding:0;overflow:hidden;position:relative'; quti.append(c, oynaTugma);
       }
-      sorov();
+      yangila(); sorov();
     }, 60);
   };
   clearTimeout(_rpT);                                          // eski kodning kechikkan rasmi yangi oynani bosib ketmasin
