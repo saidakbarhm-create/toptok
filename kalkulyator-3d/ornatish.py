@@ -2,13 +2,15 @@
 
   python ornatish.py KALKULYATOR.html            o'rnatadi yoki yangilaydi
   python ornatish.py KALKULYATOR.html --olib     olib tashlaydi, eski 3D qaytadi
-Birinchi o'rnatishda yoniga asl nusxa (.eski) saqlanadi. Narxlar va hisob-kitobga tegmaydi.
+Birinchi o'rnatishda yoniga asl nusxa (.eski) saqlanadi.
+Narxlardan faqat podklyuch o'zgaradi: 1 m² uchun 220 000 - 320 000 so'm (oldin 270 000 gacha edi).
 """
 import re
 import shutil
 import sys
 from pathlib import Path
 
+PODK = "const PODK0={orta:270000,min:220000,max:320000};"
 BOSH, OXIR = "<!-- TOM3D BOSHI -->", "<!-- TOM3D OXIRI -->"
 
 
@@ -24,6 +26,9 @@ def main():
         return
     if "function wing3D(" not in s or "</body>" not in s:
         sys.exit("Bu kalkulyator fayli emas: ichida wing3D yoki </body> topilmadi. Hech narsa o'zgarmadi.")
+    s, n = re.subn(r"const PODK0=\{[^}]*\};", PODK, s)
+    if n != 1:
+        print("Diqqat: podklyuch narxi topilmadi, uni admin bo'limida qo'lda yozing.")
     nusxa = f.with_name(f.name + ".eski")
     if not nusxa.exists():
         shutil.copy2(f, nusxa)

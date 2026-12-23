@@ -10,4 +10,6 @@ Server sahifani xotirada saqlasa, uni qayta ishga tushiring. Qaytarish: `python 
 
 Agentga (Zarina) topshirsangiz bo'ladi: "Kalkulyator sahifasini beradigan HTML faylni top, ichida `function wing3D(` bor. Unga ornatish.py ni ishlat va sahifa ochilishini tekshir."
 
-Narxlar, koeffitsientlar va smeta o'zgarmaydi, faqat 3D ko'rinish almashadi.
+Podklyuch narxi ham yangilanadi: 1 m² uchun 220 000 – 320 000 so'm. Boshqa narxlar, koeffitsientlar va smeta o'zgarmaydi. `--olib` faqat 3D ni qaytaradi, podklyuch narxi yangiligicha qoladi.
+
+Admin bo'limida podklyuch narxi yozib saqlangan bo'lsa, o'sha narx ustun turadi: u yerda ham 320 000 ekanini tekshiring.
