@@ -1,6 +1,82 @@
 // MASTER Tom Markazi kalkulyatori uchun yangi 3D tomlar: bir, ikki, to'rt qiyalik va do'ppi.
-// Kalkulyatorning asosiy skriptidan KEYIN ulanadi. Hisob-kitobga tegmaydi, faqat ko'rinishni almashtiradi:
-// wing3D (uy va tom), roofTex (tunuka rasmi), updResPic (o'ng tepadagi oyna: endi aylantirsa bo'ladi).
+// Kalkulyatorning asosiy skriptidan KEYIN ulanadi. Ikki qismdan iborat:
+// 1) do'ppi tomda ikki material: yon tomoni (WZ.mat) va usti (WZ.ust), hisobi bilan;
+// 2) 3D ko'rinish: wing3D (uy va tom), roofTex (tunuka rasmi), updResPic (o'ng tepadagi oyna, aylantirsa bo'ladi).
+
+// ================= 1) DO'PPI TOM: IKKI MATERIAL =================
+const ustMat = () => WZ.roof === 'doppi' ? WZ.ust || 'prof' : WZ.mat;       // ustining materiali, standart - profnastil
+(() => {
+  if (typeof tezHisob !== 'function' || typeof buildState !== 'function') return;
+  const aralash = () => WZ.roof === 'doppi' && ustMat() !== WZ.mat;
+  // Do'ppi yuzasi ikkiga bo'linadi. Usti: tik nishabdan ichkaridagi yassi qism, haqiqiy o'lchami bo'yicha (8° qiya).
+  // Yon tomoni: tom maydonining qolgani (tik nishab, arka, karniz, ayvon). Ikkalasining yig'indisi = tom maydoni.
+  const qism = G => {
+    const o = num(WZ.ovh) ?? .5, yarim = G.rafMain * Math.cos(pitchDeg() * Math.PI / 180), ich = Math.min(1, yarim * .4), c8 = Math.cos(8 * Math.PI / 180);
+    const ad = num(WZ.ad) || 0, P = G.eaves - (G.ayv > 0 && ad > 0 && WZ.shape !== 'custom' ? G.ayv / ad + 2 * o : 0);
+    const ust = Math.max(0, Math.min(G.tomArea * .9, ((G.joy - G.ayv) + (o - ich) * P - 4 * o * o + 4 * ich * ich) / c8));
+    return { ust, yon: G.tomArea - ust, ustL: up05(Math.max(.5, (yarim - ich) / c8)), yonL: up05(ich * Math.hypot(1, 1.9)) };
+  };
+  // o'rtacha narx: ikki material narxi maydoniga qarab aralashtiriladi
+  const narxBilan = (G, ish) => {
+    if (!aralash() || !(G.tomArea > 0)) return ish();
+    const q = qism(G), a = PR.mat[WZ.mat] || PR.mat.prof, b = PR.mat[ustMat()] || PR.mat.prof, eski = PR;
+    const m = k => (num(a[k]) * q.yon + num(b[k]) * q.ust) / G.tomArea;
+    PR = Object.assign({}, eski, { mat: Object.assign({}, eski.mat, { [WZ.mat]: { orta: m('orta'), min: m('min'), max: m('max') } }) });
+    try { return ish(); } finally { PR = eski; }
+  };
+  const eskiTez = tezHisob, eskiPrint = printSmeta, eskiState = buildState, eskiS1 = renderS1, eskiR1 = refreshS1, eskiS3 = renderS3, eskiAll = refreshAll;
+  tezHisob = G => narxBilan(G, () => eskiTez(G));
+  printSmeta = () => narxBilan(geo(), eskiPrint);
+  buildState = function (v, G) {                               // smeta va faktura: ikki xil gofra guruhi
+    const st = eskiState(v, G);
+    if (WZ.roof !== 'doppi' || !(G.tomArea > 0) || !st.groups[0].rows.length) return st;
+    const yonProf = PROF.includes(v.gk), ustK = ustMat() === 'prof' ? (yonProf ? v.gk : 'prof104') : (yonProf ? 'master2026' : v.gk);
+    if (ustK === v.gk) return st;
+    const q = qism(G), qator = (k, m2, l) => [{ l: String(l), c: String(Math.ceil(m2 / uwOf(k) / l - 1e-9)) }], g = GM[ustK];
+    st.groups[0].rows = qator(v.gk, q.yon, q.yonL);
+    st.groups.push(Object.assign({}, st.groups[0], { id: uid(), k: ustK, p: g.p, s: g.s, rows: qator(ustK, q.ust, q.ustL) }));
+    return st;
+  };
+
+  // yozuvlarda (smeta, mijoz rasmi, kartochka) ikkala material ham aytiladi
+  const nom = k => MAT.filter(m => m.k === k)[0].n;
+  MAT.find = function (f) {
+    const m = Array.prototype.find.call(this, f);
+    return m && m.k === WZ.mat && aralash() ? Object.assign({}, m, { n: `Yoni ${m.n.toLowerCase()}, usti ${nom(ustMat()).toLowerCase()}` }) : m;
+  };
+
+  // tanlash: do'ppida "yon tomoni" va "usti" alohida
+  const quti = $('#matOpts'), yozuv = t => { const p = document.createElement('p'); p.style.cssText = 'margin:0 0 8px;font-weight:600'; p.textContent = t; return p; };
+  const yonY = yozuv("Yon tomoni (ko'rinadigan yuzasi)"), ustY = yozuv('Usti (tomning eng yuqori tarafi)'), ustQ = document.createElement('div');
+  ustQ.className = 'opts'; ustQ.id = 'ustOpts'; ustY.style.marginTop = '14px'; quti.before(yonY); quti.after(ustY, ustQ);
+  renderS1 = function () {
+    eskiS1(); const d = WZ.roof === 'doppi';
+    [yonY, ustY, ustQ].forEach(e => { e.style.display = d ? '' : 'none'; });
+    if (!d) return;
+    ustQ.innerHTML = quti.innerHTML;
+    ustQ.querySelectorAll('.opt').forEach((b, i) => { const k = MAT[i].k; b.classList.toggle('on', ustMat() === k); b.removeAttribute('onclick'); b.onclick = () => { WZ.ust = k; saveW(); refreshAll(1); }; });
+  };
+  const qator = document.createElement('div'); qator.className = 'row'; $('#r1mat').parentNode.after(qator);
+  refreshS1 = function (G) {
+    eskiR1(G); const a = aralash() && G.tomArea > 0; qator.style.display = a ? 'flex' : 'none';
+    if (a) { const q = qism(G); qator.innerHTML = `<span>Yoni ≈ ${fM2(q.yon)}</span><strong>Usti ≈ ${fM2(q.ust)}</strong>`; }
+  };
+  renderS3 = function (G) {
+    eskiS3(G);
+    document.querySelectorAll('#vars .var').forEach((e, i) => { const g = VARS[i] && VARS[i].st.groups; if (g && g.length > 1) e.querySelector('h3').nextElementSibling.querySelector('b').textContent += ` + usti: ${GM[g[1].k].n}`; });
+  };
+  // do'ppi tanlanganda standart holat: yoni cherepitsa, usti profnastil. Boshqa tomga qaytilsa oldingi material tiklanadi
+  const matQoy = k => { WZ.mat = k; if (k === 'prof' && !PROF.includes(WZ.my.gk)) WZ.my.gk = 'prof104'; if (k === 'cher' && PROF.includes(WZ.my.gk)) WZ.my.gk = 'master2026'; };
+  refreshAll = function (full) {
+    const d = WZ.roof === 'doppi';
+    if (d && !WZ.dopMat) { WZ.dopMat = WZ.mat; WZ.ust = 'prof'; matQoy('cher'); saveW(); full = 1; }
+    else if (!d && WZ.dopMat) { matQoy(WZ.dopMat); WZ.dopMat = ''; saveW(); full = 1; }
+    return eskiAll(full);
+  };
+  refreshAll(1);
+})();
+
+// ================= 2) 3D KO'RINISH =================
 (() => {
   if (typeof THREE === 'undefined' || typeof wing3D !== 'function') return;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -37,8 +113,8 @@
       return [(-du / l * .5 + .5) * 255, (-dv / l * .5 + .5) * 255, (1 / l * .5 + .5) * 255];
     });
   }
-  roofTex = function () {
-    const rang = COL[WZ.color][0], cher = WZ.mat === 'cher', c = [1, 3, 5].map(i => parseInt(rang.substr(i, 2), 16));
+  roofTex = function (mat) {
+    const rang = COL[WZ.color][0], cher = (mat || WZ.mat) === 'cher', c = [1, 3, 5].map(i => parseInt(rang.substr(i, 2), 16));
     return rasm(rang + cher, (u, v) => {
       let k = cher ? .80 + .20 * balandlik(true, u, 0) : .80 + .22 * balandlik(false, u, 0);
       if (cher && v < .13) k *= .42 + 4 * v;                   // ustki qatorning soyasi
@@ -54,7 +130,9 @@
     M.gutter.color.copy(rang).multiplyScalar(.75); M.ridge.color.copy(rang);
     [M.leaf, M.cyp, M.box, M.trunk, M.frame].forEach(q => q && q.color.convertSRGBToLinear());
     const m = (o) => new THREE.MeshStandardMaterial(Object.assign({ side: THREE.DoubleSide }, o));
+    const tepa = M.roof.clone(); tepa.map = roofTex(ustMat()); tepa.normalMap = relyef(ustMat() === 'cher');           // do'ppining usti
     return M.yangi = {
+      tepa,
       planka: m({ color: rang, metalness: .25, roughness: .45 }), ust: m({ color: rang, metalness: .2, roughness: .6 }),
       sofit: m({ color: 0xd9d2c4, roughness: .8 }), toqSofit: m({ color: rang.clone().multiplyScalar(.6), roughness: .7 }),
       sokol: m({ color: 0x1f2124, roughness: .85 }), eshik: m({ color: 0x160a05, roughness: .55 }),
@@ -221,7 +299,9 @@
           G.add(planka(A, B, [[A, B, [A[0] - sx * 3, A[1], A[2]]], [A, B, [A[0], A[1], A[2] - sz * 3]]], Y.planka, .17));
         });
         const c = chordoq(a / 2 + o - ich + .05, b / 2 + o - ich + .05, h + tik + .47 - past, Math.tan(8 * Math.PI / 180));
-        c.F.forEach(P => G.add(new THREE.Mesh(polyGeo(P, true), Y.ust)));
+        const yon = WZ.mat; WZ.mat = ustMat();                   // polyGeo to'lqin o'lchamini WZ.mat dan oladi
+        c.F.forEach(P => G.add(new THREE.Mesh(polyGeo(P, true), Y.tepa))); WZ.mat = yon;
+        c.K.filter((_, i) => !qanot || i > 3 || (WZ.shape !== 'O' && (i === 1 || i === 2))).forEach(([A, B, f1, f2]) => G.add(planka(A, B, [f1, f2], Y.planka)));
       } else {
         const c = chordoq(E, S, h, t);
         c.K.filter((_, i) => !qanot || i > 3 || (WZ.shape !== 'O' && (i === 1 || i === 2))).forEach(([A, B, f1, f2]) => G.add(planka(A, B, [f1, f2], Y.planka)));
