@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ustalar boti: sinov oynasi</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#17212b;color:#e9eef2;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:8px}
+button:focus-visible,input:focus-visible{outline:2px solid #6ab7ff;outline-offset:1px}
+button:disabled{opacity:.5;cursor:default}
+header{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0e1621}
+header b{font-size:17px;margin-right:6px}
+header button{background:#2b5278;padding:8px 12px}
+header .run{background:#4c9f38;font-weight:600}
+#next{color:#9fb3c4;font-size:14px}
+#orders{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;background:#0e1621;border-top:1px solid #22303d}
+#orders div{flex:none;background:#1f2d3a;padding:6px 10px;border-radius:8px;font-size:14px}
+#orders i{display:block;width:100%;height:5px;border-radius:3px;background:#33475a;margin-top:5px;overflow:hidden}
+#orders i::after{content:"";display:block;height:100%;width:var(--p);background:#6fc35b}
+#err{background:#8c2f2f;padding:8px 14px;white-space:pre-wrap;font-size:13px;max-height:120px;overflow:auto}
+main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#0e1621}
+section{display:flex;flex-direction:column;min-height:0;background:#18222d}
+nav{display:flex;background:#202c39;overflow-x:auto}
+nav button{flex:1 0 auto;padding:11px 10px;border-radius:0;background:none;color:#9fb3c4;white-space:nowrap}
+nav .on{color:#fff;box-shadow:inset 0 -3px #5ea6e0}
+nav em{font-style:normal;background:#e0555a;color:#fff;border-radius:9px;padding:0 6px;font-size:12px;margin-left:5px}
+.log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.log>:first-child{margin-top:auto}
+.m{max-width:88%;align-self:flex-start}
+.m p{display:flow-root;margin:0;background:#22303d;padding:7px 11px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.mine{align-self:flex-end}.m.mine p{background:#2b5278}
+.m a{color:#7cc0f7}.m small{color:#8ea3b5;font-size:12px;margin-left:8px;float:right;padding-top:3px}
+.kb{display:flex;gap:4px;margin-top:4px}
+.kb button{flex:1;background:#2f4356;padding:9px 6px}.kb button:hover,.menu button:hover{background:#3d5870}
+.media{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}
+.media span{background:#3a5166;border-radius:8px;padding:12px 14px}
+.menu{padding:6px;background:#202c39;display:grid;gap:5px}.menu div{display:flex;gap:5px}
+.menu button{flex:1;background:#2f4356;padding:9px 4px}
+.att{display:flex;gap:5px;overflow-x:auto;padding:6px 6px 0;background:#202c39}
+.att button{flex:none;background:#26384a;padding:6px 9px;font-size:14px}
+form{display:flex;gap:6px;padding:6px;background:#202c39}
+input{flex:1;background:#18222d;color:#fff;border:1px solid #33475a;border-radius:8px;padding:10px;font:inherit;font-size:16px}
+form button{background:#2b5278;padding:0 14px}
+.note{color:#9fb3c4;text-align:center;padding:10px;font-size:14px}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#0b1118;border:1px solid #42596e;padding:16px 20px;border-radius:12px;max-width:320px;text-align:center}
+[hidden]{display:none!important}
+#pick{display:none}
+@media(max-width:900px){main{grid-template-columns:1fr}main section{display:none}main section.show{display:flex}
+#pick{display:flex}#next{flex-basis:100%}body{font-size:14px}header{padding:8px;gap:6px}header button{padding:7px 9px}}
+</style></head><body>
+<header><b id="clock"></b><button data-t="30">+30 daqiqa</button><button data-t="180">+3 soat</button><button data-t="1440">+1 kun</button>
+<button id="jump">⏭ Keyingi voqea</button><button class="run" id="demo">▶ To'liq namoyish</button><button id="reset">Boshidan</button><span id="next"></span></header>
+<div id="orders"></div><div id="err" hidden></div>
+<nav id="pick"></nav><main id="cols"></main><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=q=>document.querySelector(q), STEPS=['choose','offered','talk','address','start_date','start','location','house','term','smeta','tunuka','roof','final','closed'];
+const COLS=[[1],[11,12,13,14],[-100500,-100600]], SHORT={1:'Menejer',11:'Ali',12:'Vali',13:'Soli',14:'Yangi odam','-100500':'Sotuvchilar guruhi','-100600':'Menejerlar guruhi'};
+const MEDIA={photo:'🖼 Rasm',video:'🎬 Video',voice:'🎤 Ovozli xabar',document:'📄 Fayl',location:'📍 Lokatsiya',audio:'🎵 Audio'};
+const ATT=[['🖼 Rasm','photo'],['🖼 3 ta rasm','photo','photo','photo'],['🎬 Video','video'],['🎤 Ovoz','voice'],['📄 Fayl','document'],['📍 Lokatsiya','location']];
+let S, open=[1,11,-100500], col=1, seen={}, busy=false, stop=false;
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+// bot matnidagi <b> va <a> dan boshqa hamma narsa oddiy matn bo'lib chiqadi
+function rich(p,html){const d=new DOMParser().parseFromString(html,'text/html');for(const n of d.body.childNodes){
+  if(n.nodeName==='B')p.append(el('b',{textContent:n.textContent}));
+  else if(n.nodeName==='A'&&/^https:/.test(n.getAttribute('href')))p.append(el('a',{href:n.getAttribute('href'),target:'_blank',rel:'noopener',textContent:n.textContent}));
+  else n.textContent.split(/(https:\/\/\S+)/).forEach((x,i)=>{if(i%2===0)return p.append(x);const s=x.match(/\?start=(\S+)/);
+    p.append(el('a',{href:x,target:'_blank',rel:'noopener',textContent:x,onclick:s?e=>{e.preventDefault();show(1,14);act({do:'text',who:14,text:'/start '+s[1]})}:null}))})}}
+function show(c,id){open[c]=id;col=c;draw()}
+function draw(){
+  $('#clock').textContent=(S.night?'🌙 ':'🕘 ')+S.clock;$('#next').textContent=S.next?'Keyingi voqea: '+S.next:'Kutilayotgan voqea yo\'q';$('#jump').disabled=!S.next;
+  $('#orders').replaceChildren(...(S.orders.length?S.orders.map(o=>{const i=el('i');i.style.setProperty('--p',Math.max(0,STEPS.indexOf(o.step))/(STEPS.length-1)*100+'%');
+    return el('div',{},`№${o.id} · ${o.where}${o.usta?' · '+o.usta:''}: ${o.text}`,i)}):[el('div',{textContent:'Buyurtma yo\'q. Menejer chatida "➕ Test lid" ni yoki "To\'liq namoyish" ni bosing.'})]));
+  $('#err').hidden=!S.errors.length;$('#err').textContent='Botda xato:\n'+S.errors.join('\n');
+  open.forEach(id=>{seen[id]=Math.max(0,...S.chats[id].map(m=>m.id))});
+  const unread=id=>S.chats[id].filter(m=>!m.mine&&m.id>(seen[id]||0)).length;
+  const tab=(c,id)=>{const n=unread(id);return el('button',{className:open[c]===id?'on':'',onclick:()=>show(c,id)},SHORT[id],...(n?[el('em',{textContent:n})]:[]))};
+  $('#pick').replaceChildren(...['Menejer','Ustalar','Guruhlar'].map((x,c)=>el('button',{className:c===col?'on':'',onclick:()=>{col=c;draw()}},x)));
+  const typed=[...document.querySelectorAll('main input')].map(i=>[i.dataset.id,i.value]),focus=document.activeElement?.dataset?.id;
+  $('#cols').replaceChildren(...COLS.map((list,c)=>{const id=open[c];
+    const log=el('div',{className:'log'},...S.chats[id].slice(-80).map(m=>{const p=el('p');
+      if(m.media.length)p.append(el('span',{className:'media'},...m.media.map(k=>el('span',{textContent:MEDIA[k]||k}))));
+      m.mine?p.append(m.text):rich(p,m.text);p.append(el('small',{textContent:m.at}));
+      return el('div',{className:'m'+(m.mine?' mine':'')},p,...m.kb.map(r=>el('div',{className:'kb'},...r.map(b=>el('button',{textContent:b.text,onclick:()=>act({do:'tap',who:id,message:m.id,data:b.data})})))))}));
+    if(!S.chats[id].length)log.append(el('p',{className:'note',textContent:id>0?'Bu odam botga hali kirmagan. "Start" ni bosing.':'Guruhga hali xabar kelmadi.'}));
+    const kids=[el('nav',{},...list.map(x=>tab(c,x))),log];
+    if(id>0){
+      if(!S.chats[id].length)kids.push(el('div',{className:'menu'},el('div',{},el('button',{textContent:'Start',onclick:()=>act({do:'text',who:id,text:'/start'})}))));
+      if(id!==1)kids.push(el('div',{className:'att'},...ATT.map(([x,...k])=>el('button',{textContent:x,onclick:()=>act(k[0]==='location'?{do:'location',who:id}:{do:'media',who:id,kinds:k})}))));
+      const inp=el('input',{placeholder:'Xabar yozing',ariaLabel:'Xabar: '+SHORT[id]});inp.dataset.id=id;
+      kids.push(el('form',{onsubmit:e=>{e.preventDefault();const x=inp.value.trim();if(x&&!busy){inp.value='';act({do:'text',who:id,text:x})}}},inp,el('button',{textContent:'➤',ariaLabel:'Yuborish'})));
+      if(S.menus[id])kids.push(el('div',{className:'menu'},...S.menus[id].map(r=>el('div',{},...r.map(b=>el('button',{textContent:b.text,onclick:()=>act({do:b.ask,who:id,text:b.text})}))))));
+    }else kids.push(el('p',{className:'note',textContent:'Guruhga faqat bot yozadi.'}));
+    return el('section',{className:c===col?'show':''},...kids)}));
+  typed.forEach(([i,v])=>{const e=$(`main input[data-id="${i}"]`);if(e)e.value=v});if(focus)$(`main input[data-id="${focus}"]`)?.focus();
+  document.querySelectorAll('.log').forEach(l=>l.scrollTop=l.scrollHeight);
+}
+let hide;function toast(x){$('#toast').textContent=x;$('#toast').hidden=false;clearTimeout(hide);hide=setTimeout(()=>$('#toast').hidden=true,3500)}
+async function act(a){if(busy)return;busy=true;
+  try{S=await(await fetch('/act',{method:'POST',body:JSON.stringify(a)})).json();if(a.do==='reset')seen={};draw();if(S.toast)toast(S.toast)}
+  catch{toast('Sinov dasturi to\'xtagan. sinov_oyna.bat ni qayta oching.')}finally{busy=false}}
+// --- To'liq namoyish: lid kelishidan yopilguncha
+const wait=ms=>new Promise(r=>setTimeout(r,ms)), tap=(who,text)=>async()=>{
+  for(const m of [...S.chats[who]].reverse())for(const b of m.kb.flat())if(b.text.includes(text)){show(COLS.findIndex(c=>c.includes(who)),who);await act({do:'tap',who,message:m.id,data:b.data});return}
+  throw Error(`${SHORT[who]} chatida "${text}" tugmasi topilmadi`)};
+const say=(who,text)=>async()=>{show(COLS.findIndex(c=>c.includes(who)),who);await act({do:'text',who,text})}, go=a=>async()=>{if(a.who)show(1,a.who);await act(a)};
+const DEMO=[say(1,'➕ Test lid'),say(1,'Karim aka'),say(1,'+998 90 123 45 67'),say(1,'Namangan, Chust 5-uy'),say(1,'Do\'ppi tom, 220 kvadrat'),
+  tap(11,'Qabul qilaman'),say(11,'kelishdik'),tap(11,'✅ Ha'),tap(11,'Ertaga'),go({do:'next'}),tap(11,'✅ Boraman'),go({do:'next'}),tap(11,'✅ Bordim'),go({do:'location',who:11}),go({do:'media',who:11,kinds:['photo']}),
+  go({do:'next'}),tap(11,'10'),say(11,'🔨 Hozirgi ishlarim'),tap(11,'№1'),tap(11,'Hozir yuboraman'),go({do:'media',who:11,kinds:['document']}),
+  tap(1,'Tunuka qabul qilindi'),say(1,'Master 2026, mokriy'),say(1,'3'),tap(11,'Tom yopildi'),go({do:'media',who:11,kinds:['photo','photo','photo']}),go({do:'media',who:11,kinds:['video']})];
+$('#demo').onclick=async()=>{if($('#demo').dataset.on){stop=true;return}$('#demo').dataset.on=1;$('#demo').textContent='■ To\'xtatish';stop=false;
+  const pause=+new URLSearchParams(location.search).get('tez')||1300;
+  try{while(busy)await wait(50);await act({do:'reset'});for(const f of DEMO){if(stop)break;await wait(pause);await f()}
+    toast(stop?'To\'xtatildi.':S.orders[0]?.step==='closed'?'✅ Namoyish tugadi: buyurtma to\'liq yopildi.':'⚠️ Buyurtma oxirigacha yetmadi.')}
+  catch(e){toast('⚠️ Namoyish to\'xtadi: '+e.message)}
+  delete $('#demo').dataset.on;$('#demo').textContent='▶ To\'liq namoyish'};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>act({do:'time',minutes:+b.dataset.t}));
+$('#jump').onclick=()=>act({do:'next'});$('#reset').onclick=()=>act({do:'reset'});
+fetch('/state').then(r=>r.json()).then(s=>{S=s;draw()});
+}
+</script></body></html>
